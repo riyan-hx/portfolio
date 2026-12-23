@@ -1,0 +1,111 @@
+import { describe, expect, it } from 'vitest'
+import { rounds, whenWrong } from '@/content/game'
+import { businesses, plans } from '@/content/planner'
+import { brandingPrices } from '@/content/branding'
+import { filters, projectCount, projects } from '@/content/projects'
+import { game, start as gameStart, type Game } from '@/lib/game'
+import { start as planStart, view, withArticle } from '@/lib/planner'
+import { quoteMessage, rows, start, toggle, totalText, type Quote } from '@/lib/price'
+import { clean, testMessage, wa } from '@/lib/whatsapp'
+
+const q = (x: Partial<Quote>): Quote => ({ ...start, ...x })
+const four = { app: true, logo: true, brochure: true, social: true }
+
+describe('price tool', () => {
+  it.each([
+    ['default', q({}), '₹15,000'],
+    ['simple, design only', q({ build: false }), '₹10,000'],
+    ['business and logo', q({ size: 'business', logo: true }), '₹42,000'],
+    ['four without a site', q({ website: false, ...four }), '₹63,000'],
+    ['business and four', q({ size: 'business', ...four }), '₹93,000'],
+    ['shop and four', q({ size: 'shop', ...four }), 'From ₹1,13,000'],
+    ['default, then build only', toggle(start, 'buildOnly'), '₹10,000'],
+  ])('%s', (_, state, sum) => expect(totalText(state)).toBe(sum))
+
+  it('never has Website and Build only together', () => {
+    const b = toggle(start, 'buildOnly')
+    expect(b.website).toBe(false)
+    const w = toggle(b, 'website')
+    expect([w.website, w.buildOnly]).toEqual([true, false])
+  })
+  it('keeps size and switch when Website is unticked', () => {
+    const s = toggle(toggle(q({ size: 'shop', build: false }), 'website'), 'website')
+    expect([s.size, s.build]).toEqual(['shop', false])
+  })
+  it('names each row', () => {
+    expect(rows(q({ size: 'shop', build: false, app: true })).map((r) => r.text)).toEqual(['Shop or booking site, UI/UX design', 'App or dashboard UI/UX'])
+  })
+  it('puts the choices in the message', () => {
+    expect(quoteMessage(q({ logo: true }))).toBe(
+      'Hi Riyan, I picked what I need on your site. Can we talk about the price?\n\nSimple website, designed and built: ₹15,000\nLogo and brand kit: ₹12,000\nTotal: ₹27,000')
+  })
+})
+
+describe('game', () => {
+  const play = (pick: (r: number) => number) => {
+    let s: Game = game(gameStart, { type: 'begin' })
+    for (let r = 0; r < 3; r++) {
+      expect([s.phase, s.round]).toEqual(['look', r])
+      s = game(s, { type: 'timeUp' })
+      expect(s.phase).toBe('ask')
+      s = game(s, { type: 'answer', pick: pick(r) })
+      // A second tap must not score twice.
+      expect(game(s, { type: 'answer', pick: pick(r) })).toBe(s)
+      s = game(s, { type: 'next' })
+    }
+    return s
+  }
+  it('gives 3 of 3', () => expect(play((r) => rounds[r].right)).toMatchObject({ phase: 'end', score: 3 }))
+  it('gives 0 of 3', () => expect(play((r) => (rounds[r].right + 1) % 3)).toMatchObject({ phase: 'end', score: 0 }))
+  it('starts again from 0', () => expect(game(play((r) => rounds[r].right), { type: 'again' })).toEqual(gameStart))
+  it('explains a wrong answer', () => expect(whenWrong('An adventure park')).toMatch(/^It’s an adventure park\. If/))
+})
+
+describe('planner', () => {
+  const all = businesses.flatMap((b) => ([1, 2, 3, 4] as const).map((goal) => [b, goal] as const))
+  it('has 40 combinations', () => expect(all).toHaveLength(40))
+  it.each(all)('$key, goal %#', (b, goal) => {
+    const v = view({ business: b.key, typed: '', goal, tapped: false })
+    const chosen = b.goals[goal === 4 ? 1 : goal - 1]
+    expect(v.button).toBe(chosen.button)
+    expect(v.chips).toEqual([...b.goals.map((x) => x.chip), 'All of these'])
+    expect(v.alerts).toHaveLength(goal === 4 ? 3 : 1)
+    expect(v.plan).toBe(goal === 4 ? b.all : plans[chosen.plan])
+    expect(v.price).toBe(b.key === 'startup' ? 'App UI/UX design from ₹35,000.' : goal === 4 ? 'From ₹30,000, designed and built.' : 'From ₹15,000, designed and built.')
+    expect(v.want).toBe(goal === 4 ? 'of everything' : chosen.chip.toLowerCase())
+    expect(v.message).toContain(`I want more ${v.want}. Can you plan my page?`)
+  })
+  it('opens on a startup that wants downloads', () => {
+    expect(view(planStart)).toMatchObject({ run: 'a startup', want: 'downloads', button: 'Get the app', plan: 'App screens people want to download.' })
+    expect(view(planStart).message).toBe('Hi Riyan, I run a startup and I want more downloads. Can you plan my page?')
+  })
+  it('uses the typed business', () => {
+    expect(withArticle('')).toBe('a business')
+    expect(withArticle('ice cream cart')).toBe('an ice cream cart')
+    expect(view({ business: 'other', typed: ' bakery ', goal: 1, tapped: true })).toMatchObject({
+      run: 'a bakery', button: 'Done', message: 'Hi Riyan, my business is: bakery. I want more calls. Can you plan my page?' })
+  })
+})
+
+describe('whatsapp', () => {
+  it.each(['a & b # c?', 'ചായക്കട ☕️', '100% 😀 + more'])('survives %s', (t) => {
+    const url = new URL(wa(testMessage(t)))
+    expect(url.origin + url.pathname).toBe('https://wa.me/918590174679')
+    expect(url.searchParams.get('text')).toBe(`Hi Riyan, please test my website: ${t}`)
+  })
+  it('works with nothing typed', () => {
+    expect(testMessage('  ')).toBe('Hi Riyan, please test my website.')
+    expect(testMessage('', true)).toBe('Hi Riyan, I need branding.')
+  })
+  it('cuts long text without breaking an emoji', () => {
+    expect(() => wa(clean('😀'.repeat(300)))).not.toThrow()
+    expect(Array.from(clean('😀'.repeat(300)))).toHaveLength(200)
+  })
+})
+
+describe('content', () => {
+  it('counts 12 projects', () => expect(projectCount).toBe(12))
+  it('counts the filters', () =>
+    expect(filters.map((f) => projects.filter((p) => f.key === 'all' || p.kind === f.key).length)).toEqual([6, 2, 1, 2, 1]))
+  it('has the four branding prices', () => expect(brandingPrices.map((p) => p.price)).toEqual(['₹12,000', '₹8,000', '₹8,000', '₹1,500']))
+})

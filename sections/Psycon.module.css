@@ -1,0 +1,59 @@
+.section { padding-top: 76px; padding-bottom: 24px; }
+.grid { display: grid; grid-template: calc(320 * var(--u)) calc(196 * var(--u)) / calc(300 * var(--u)) 1fr; gap: calc(16 * var(--u)); }
+.reel { position: relative; grid-row: span 2; border-radius: 26px; overflow: hidden; isolation: isolate; background: var(--ink); color: #fff; }
+.frame { position: absolute; inset: 0; opacity: 0; transition: opacity 200ms var(--ease-out); }
+.frame[data-on] { opacity: 1; }
+.frame img, .photo img { width: 100%; height: 100%; object-fit: cover; }
+.reel::before, .reel::after { content: ''; position: absolute; z-index: 1; inset: 0 0 auto; height: 70px; background: linear-gradient(rgb(16 19 31 / .45), transparent); }
+.reel::after { inset: auto 0 0; height: 170px; background: linear-gradient(transparent, rgb(16 19 31 / .78)); }
+.bars { position: absolute; z-index: 2; inset: 18px 18px auto; display: flex; gap: 4.5px; }
+.bars i { flex: 1; height: 3px; border-radius: 2px; background: rgb(255 255 255 / .4); transition: background-color 200ms var(--ease-out); }
+.bars i[data-on] { background: #fff; }
+.words { position: absolute; z-index: 2; left: 20px; bottom: 22px; font-size: 14px; line-height: 20px; text-underline-offset: 3px; }
+.words b { display: block; margin-bottom: 5px; font: 500 20px/25px var(--font-head); letter-spacing: -.02em; }
+.photo { position: relative; border-radius: 26px; overflow: hidden; }
+.photo img { object-position: 50% 40%; }
+.photo figcaption { position: absolute; left: 16px; bottom: 14px; padding: 7px 14px; border-radius: 999px; background: #fff; font: 500 14px/20px var(--font-text); }
+
+.panel { position: relative; border-radius: 26px; background: var(--cobalt-light); padding: calc(28 * var(--u)); }
+.text { width: calc(226 * var(--u)); }
+.panel h3 { font-size: 22px; line-height: 27px; }
+.panel p { margin-top: 7px; font-size: 15px; line-height: 22px; color: var(--card-text); }
+.panel .button { margin-top: 20px; min-height: 40px; padding: 9px 18px; font-size: 14px; }
+.panel ul { position: absolute; right: calc(35 * var(--u)); top: calc(20 * var(--u)); display: flex; gap: calc(22 * var(--u)); }
+.panel li { width: calc(108 * var(--u)); text-align: center; }
+.panel li img { width: 100%; height: auto; aspect-ratio: 108 / 135; object-fit: cover; border-radius: 10px; background: #fff; transform-origin: 50% 100%; transition: transform 250ms var(--ease-out), box-shadow 250ms var(--ease-out); }
+.panel li span { display: block; margin-top: 6px; font-size: 13px; line-height: 18px; color: var(--muted); white-space: nowrap; transition: color 250ms var(--ease-out); }
+@media (hover: hover) and (pointer: fine) {
+  .reel:hover .words { text-decoration: underline; }
+  .reel:hover .words b { text-decoration: none; display: inline-block; }
+  .panel li:hover { position: relative; z-index: 1; }
+  .panel li:hover img { transform: translateY(-11px) rotate(3deg) scale(1.26); box-shadow: 0 16px 34px rgb(23 33 77 / .2); }
+  .panel li:hover span { color: var(--cobalt); }
+}
+
+@media (max-width: 1079px) {
+  .section { padding-top: 60px; padding-bottom: 40px; }
+  .section > div:first-child { margin-bottom: 20px; }
+  .grid { grid-template: calc(232 * var(--u)) auto / calc(300 * var(--u)) 1fr; gap: 14px; }
+  .panel { padding: 20px; }
+  .text { width: calc(100% - 160px); min-width: 180px; }
+  .panel .button { position: absolute; right: 20px; top: 22px; margin: 0; min-height: 44px; }
+  .panel ul { position: static; margin-top: 20px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+  .panel li { width: auto; }
+  .panel li span { white-space: normal; }
+}
+@media (min-width: 640px) and (max-width: 760px) { .text { width: auto; } .panel .button { position: static; margin-top: 12px; } }
+@media (max-width: 639px) {
+  .section { padding-top: 44px; padding-bottom: 28px; }
+  .grid { display: grid; grid-template: none / 1fr; }
+  .reel { grid-row: auto; height: calc(635 * var(--u)); }
+  .words { left: 24px; bottom: 30px; font-size: 16px; }
+  .words b { font-size: 24px; line-height: 30px; }
+  .photo { height: calc(230 * var(--u)); }
+  .panel { display: flex; flex-direction: column; }
+  .text { width: auto; }
+  .panel h3 { font-size: 23px; }
+  .panel ul { grid-template-columns: 1fr 1fr; gap: 14px 8px; }
+  .panel .button { position: static; order: 1; margin-top: 16px; min-height: 52px; font-size: 16px; }
+}

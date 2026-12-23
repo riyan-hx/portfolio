@@ -1,0 +1,21 @@
+.talk, .questions { display: grid; grid-template-columns: 1fr calc(640 * var(--u)); }
+.talk { padding-top: 104px; }
+.talk h2, .questions h2 { letter-spacing: -.035em; line-height: 43px; }
+.talk p { margin-top: 4px; max-width: 600px; font-size: 17px; line-height: 26px; color: var(--muted); }
+.talk .button { margin-top: 22px; min-height: 52px; }
+.questions { padding-top: 96px; padding-bottom: 24px; }
+.top { padding-top: 104px; padding-bottom: 96px; }
+@media (max-width: 1079px) {
+  .talk, .questions { display: block; }
+  .talk { padding-top: 60px; padding-bottom: 40px; }
+  .talk p { margin-top: 12px; font-size: 16px; line-height: 24px; }
+  .talk .button { margin-top: 14px; }
+  .questions { padding-top: 60px; padding-bottom: 40px; }
+  .questions h2 { margin-bottom: 20px; }
+}
+@media (max-width: 639px) {
+  .talk { padding-top: 44px; padding-bottom: 28px; }
+  .talk h2, .questions h2 { line-height: 1.12; }
+  .talk .button { width: 100%; }
+  .questions { padding-top: 44px; padding-bottom: 28px; }
+}

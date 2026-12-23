@@ -1,0 +1,54 @@
+.section { --l: var(--u); position: relative; padding-top: calc(108 * var(--l)); padding-bottom: 98px; }
+.hint { position: absolute; left: 0; top: 17px; display: flex; gap: 14px; }
+.hint img { margin-top: 1px; }
+.list { display: flex; justify-content: space-between; padding-inline: calc(24 * var(--l)); }
+.laurel { position: relative; display: block; width: calc(232 * var(--l)); height: calc(170 * var(--l)); border-radius: 24px; }
+.laurel > picture > img { position: absolute; top: 0; height: calc(157.6 * var(--l)); width: auto; transition: transform 350ms var(--ease-back); }
+.laurel .left { left: calc(12.6 * var(--l)); transform-origin: 100% 100%; }
+.laurel .right { left: calc(137 * var(--l)); transform-origin: 0 100%; }
+.text { position: absolute; inset: calc(28 * var(--l)) 0 auto; display: grid; justify-items: center; font: 500 12.5px/16px var(--font-text); color: #3b4257; text-align: center; }
+.text b { margin-bottom: 4px; font: 500 40px/40px var(--font-head); letter-spacing: -.04em; color: var(--ink); }
+li:nth-child(1) .text { max-width: none; }
+li:nth-child(3) .text, li:nth-child(4) .text { inset-inline: calc(64 * var(--l)); }
+.spark { position: absolute; right: calc(8 * var(--l)); top: calc(-4 * var(--l)); }
+
+/* Three pictures wait small and hidden behind the laurel. */
+.pics i { position: absolute; display: block; opacity: 0; transition: transform 350ms var(--ease-back), opacity 200ms var(--ease-out); }
+.pics img { width: 100%; height: 100%; object-fit: cover; }
+.laurel:not(.row) .pics i { left: calc(71 * var(--l)); top: calc(-105 * var(--l)); width: calc(90 * var(--l)); height: calc(117 * var(--l)); transform: translateY(calc(75 * var(--l))) scale(.465); }
+.laurel:not(.row) .pics img { border-radius: calc(12.6 * var(--l)); box-shadow: 0 6px 15px rgb(16 19 31 / .14); }
+.pics i:nth-child(2) { z-index: 1; }
+.laurel:not(.row)[data-open] .pics i { opacity: 1; transform: none; }
+.laurel:not(.row)[data-open] .pics i:nth-child(1) { transform: translate(calc(-63 * var(--l)), calc(11 * var(--l))) rotate(-7deg); }
+.laurel:not(.row)[data-open] .pics i:nth-child(3) { transform: translate(calc(63 * var(--l)), calc(11 * var(--l))) rotate(7deg); }
+.laurel[data-open] .left { transform: translateX(calc(-16 * var(--l))) rotate(-5deg); }
+.laurel[data-open] .right { transform: translateX(calc(16 * var(--l))) rotate(5deg); }
+
+.row .pics { --w: calc(161 * var(--l)); --g: calc(8 * var(--l)); position: absolute; left: 50%; bottom: calc(100% + 8px); width: calc(4 * var(--w) + 3 * var(--g)); translate: -50% 0; display: flex; gap: var(--g); pointer-events: none; }
+.row .pics i { position: static; width: var(--w); height: calc(var(--w) * .75); transition-duration: 400ms, 200ms; }
+.row .pics img { border-radius: 12px; box-shadow: 0 6px 15px rgb(16 19 31 / .14); }
+.row .pics i:nth-child(1) { transform: translate(150%, 60%) scale(.4); }
+.row .pics i:nth-child(2) { transform: translate(50%, 60%) scale(.4); }
+.row .pics i:nth-child(3) { transform: translate(-50%, 60%) scale(.4); }
+.row .pics i:nth-child(4) { transform: translate(-150%, 60%) scale(.4); }
+.row[data-open] .pics i { opacity: 1; transform: none; }
+.laurel[data-open] { z-index: 5; }
+
+@media (max-width: 1079px) {
+  .section { --l: calc(.76 * var(--u)); padding-top: 162px; padding-bottom: 50px; }
+  .hint { left: 50%; top: 45px; translate: -40% 0; }
+  .list { padding-inline: 0; }
+  .laurel { height: calc(158 * var(--l)); }
+  .text { inset-block-start: calc(26 * var(--l)); font-size: 13px; }
+  .text b { font-size: 32px; line-height: 34px; margin-bottom: 0; }
+  .spark { display: none; }
+  .row .pics { --w: calc(170 * var(--l)); }
+}
+@media (max-width: 639px) {
+  .section { --l: calc(.76 * var(--u)); padding-top: 174px; padding-bottom: 40px; }
+  .hint { top: 42px; translate: -42% 0; }
+  .list { display: grid; grid-template-columns: 1fr 1fr; justify-items: center; gap: 38px 0; }
+  .row .pics { --w: calc(83 * var(--u)); --g: calc(6 * var(--u)); left: 0; translate: 0 0; }
+  .row .pics { left: calc(-1 * (179 * var(--u) - 232 * var(--l)) / 2 + 2 * var(--u)); }
+  .row .pics img { border-radius: 9px; }
+}

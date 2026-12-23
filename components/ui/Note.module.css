@@ -1,0 +1,2 @@
+.note { display: inline-block; font: 400 24px/28px var(--font-hand); color: var(--cobalt); white-space: nowrap; pointer-events: none; }
+@media (max-width: 639px) { .note { font-size: 22px; } }

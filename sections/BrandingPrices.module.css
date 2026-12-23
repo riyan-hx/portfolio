@@ -1,0 +1,26 @@
+.section { padding-top: 76px; padding-bottom: 84px; }
+.grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: calc(16 * var(--u)); }
+.card { display: flex; flex-direction: column; min-height: 220px; padding: 24px; border-radius: 28px; background: var(--panel); transition: transform 250ms var(--ease-out), background-color 250ms var(--ease-out), color 250ms var(--ease-out); }
+.card h3 { font-size: 24px; line-height: 30px; }
+.text { margin-top: 3px; font-size: 16px; line-height: 24px; color: var(--muted); transition: color 250ms var(--ease-out); }
+.card b { margin-top: auto; font: 500 32px/38px var(--font-head); letter-spacing: -.02em; color: var(--cobalt); transition: color 250ms var(--ease-out); }
+.ask { margin-top: 6px; font: 500 15px/21px var(--font-text); }
+@media (hover: hover) and (pointer: fine) {
+  .card:hover { transform: translateY(-6px); background: var(--cobalt); color: #fff; }
+  .card:hover .text, .card:hover b { color: #fff; }
+}
+@media (max-width: 1079px) {
+  .section { padding-top: 60px; padding-bottom: 40px; }
+  .section > div:first-child { margin-bottom: 20px; }
+  .grid { grid-template-columns: 1fr 1fr; gap: 12px; }
+  .card { position: relative; min-height: 150px; padding: 18px 20px; border-radius: 24px; background: #fff; box-shadow: var(--sh-year); }
+  .card h3 { font-size: 21px; line-height: 28px; padding-right: 100px; }
+  .text { margin-top: 0; font-size: 15px; line-height: 22px; }
+  .card b { position: absolute; right: 20px; top: 18px; font-size: 24px; line-height: 28px; color: var(--ink); }
+  .ask { margin-top: auto; color: var(--cobalt); }
+}
+@media (max-width: 639px) {
+  .section { padding-top: 44px; padding-bottom: 28px; }
+  .grid { grid-template-columns: 1fr; }
+  .card { min-height: 122px; }
+}

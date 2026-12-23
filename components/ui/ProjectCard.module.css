@@ -1,0 +1,37 @@
+/* One design pixel of the 552 wide card is --c. */
+.box { container-type: inline-size; }
+.card { --c: calc(100cqw / 552); position: relative; display: block; height: calc(440 * var(--c)); border-radius: 32px; background: var(--card); overflow: hidden; isolation: isolate; }
+.side, .main { position: absolute; border: calc(6 * var(--c)) solid #fff; border-radius: calc(20 * var(--c)); overflow: hidden; box-shadow: var(--sh-photo); transition: transform 450ms var(--ease-smooth); }
+.side img, .main img { width: 100%; height: 100%; object-fit: cover; }
+.side { width: calc(210 * var(--c)); height: calc(250 * var(--c)); top: calc(89 * var(--c)); }
+.left { left: calc(23 * var(--c)); transform: rotate(-7deg); }
+.right { left: calc(319 * var(--c)); transform: rotate(7deg); }
+.cropLeft img { object-position: 0 0; }
+.cropRight img { object-position: 100% 0; }
+.main { left: calc(86 * var(--c)); top: calc(64 * var(--c)); width: calc(380 * var(--c)); height: calc(272 * var(--c)); }
+.sleeve {
+  position: absolute; left: calc(20 * var(--c)); top: calc(308 * var(--c)); width: calc(512 * var(--c)); height: calc(112 * var(--c));
+  display: flex; align-items: center; justify-content: space-between; padding: 0 calc(24 * var(--c));
+  border-radius: 24px; border: 1px solid rgb(255 255 255 / .9); background: linear-gradient(rgb(255 255 255 / .62), rgb(255 255 255 / .9));
+  -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); box-shadow: var(--sh-sleeve);
+}
+.sleeve h2, .sleeve h3 { font-size: 28px; line-height: 34px; }
+.sleeve > span > span { display: block; margin-top: 4px; font-size: 16px; line-height: 24px; color: #474f64; }
+.sleeve i { flex: none; width: 48px; height: 48px; border-radius: 50%; display: grid; place-items: center; background: var(--ink); color: #fff; transition: background-color 450ms var(--ease-smooth), color 450ms var(--ease-smooth); }
+
+@media (max-width: 1079px) { .sleeve .plain { display: none; } }
+
+@media (hover: hover) and (pointer: fine) {
+  .card:hover .left { transform: translate(calc(-31 * var(--c)), calc(-11 * var(--c))) rotate(-13deg); }
+  .card:hover .right { transform: translate(calc(29 * var(--c)), calc(-11 * var(--c))) rotate(13deg); }
+  .card:hover .main { transform: translateY(calc(-16 * var(--c))); }
+  .card:hover i { background: var(--peach); color: var(--ink); }
+}
+@media (max-width: 1079px) {
+  .card { border-radius: 24px; }
+  .sleeve { border-radius: 18px; }
+  .sleeve h2, .sleeve h3 { font-size: 22px; line-height: 27px; }
+  .sleeve > span > span { margin-top: 0; font-size: 15px; line-height: 22px; }
+  .sleeve i { width: 40px; height: 40px; }
+}
+@media (max-width: 360px) { .sleeve h2, .sleeve h3 { font-size: 20px; line-height: 23px; } .sleeve > span > span { font-size: 14px; line-height: 19px; } }

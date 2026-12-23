@@ -1,0 +1,5 @@
+.head { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; margin-bottom: 40px; }
+.head p { margin-top: 6px; font-size: 17px; line-height: 26px; color: var(--muted); max-width: 760px; }
+.page p { margin-top: 14px; font-size: 18px; line-height: 28px; max-width: 860px; }
+@media (max-width: 1079px) { .head { margin-bottom: 32px; } .head p { max-width: 560px; } .page p { font-size: 17px; max-width: none; } }
+@media (max-width: 639px) { .head { margin-bottom: 24px; } .head p, .page p { font-size: 16px; line-height: 24px; } }

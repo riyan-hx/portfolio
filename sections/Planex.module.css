@@ -1,0 +1,31 @@
+.section { padding-block: 106px 104px; background: var(--planex-bg); }
+.section .head { margin-bottom: 44px; }
+.section .head p { margin-top: 12px; color: var(--planex-text); }
+.viewer { display: flex; justify-content: space-between; }
+.big { width: calc(840 * var(--u)); height: calc(560 * var(--u)); border-radius: 26px; overflow: hidden; isolation: isolate; background: linear-gradient(135deg, #ffa463, #f2662b 50%, #c93d12); }
+/* Tall pages are shown whole on the brochure's orange. */
+.big[data-portrait] .fade img { object-fit: contain; padding: 4.5%; filter: drop-shadow(0 18px 36px rgb(80 20 0 / .35)); }
+.big[data-portrait] .fade > span:not([data-on]) { visibility: hidden; }
+.tabs { width: calc(256 * var(--u)); display: flex; flex-direction: column; gap: calc(12 * var(--u)); }
+.tabs button { display: flex; align-items: center; gap: 13px; height: calc(98 * var(--u)); padding: calc(9 * var(--u)); border-radius: 16px; border: 1px solid #f4d9c6; background: #fbe8dc; font: 500 16px/20px var(--font-text); transition: background-color 200ms var(--ease-out), border-color 200ms var(--ease-out); }
+.tabs button[aria-selected='true'] { background: #fff; border-color: #fff; }
+.tabs img { width: calc(84 * var(--u)); height: calc(80 * var(--u)); object-fit: cover; border-radius: 10px; }
+@media (hover: hover) and (pointer: fine) { .tabs button[aria-selected='false']:hover { background: #fff6f0; } }
+@media (max-width: 1079px) {
+  .section { padding-block: 60px 40px; background: var(--bg); }
+  .section .head { margin-bottom: 20px; }
+  .section .head p { margin-top: 6px; color: var(--muted); }
+  .viewer { display: block; }
+  .big { width: 100%; height: calc(502 * var(--u)); }
+  .tabs { width: 100%; margin-top: 11px; flex-direction: row; gap: calc(9 * var(--u)); }
+  .tabs button { flex: 1; min-width: 0; flex-direction: column; gap: 6px; height: auto; padding: 5px 5px 8px; border-radius: 14px; background: #fdf1ea; font-size: 14px; }
+  .tabs img { width: 100%; height: calc(88 * var(--u)); }
+}
+@media (max-width: 639px) {
+  .section { padding-block: 44px 28px; }
+  .section .head p { font-size: 15px; line-height: 23px; }
+  .section .head { margin-bottom: 20px; }
+  .big { height: calc(240 * var(--u)); border-radius: 22px; }
+  .tabs button { padding: 4px 4px 6px; gap: 4px; font-size: clamp(10px, 2.95vw, 12px); line-height: 16px; white-space: nowrap; border-radius: 12px; }
+  .tabs img { height: calc(54 * var(--u)); border-radius: 9px; }
+}

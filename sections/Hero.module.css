@@ -1,0 +1,81 @@
+.hero { padding-top: 124px; min-height: 372px; text-align: center; }
+.title { position: relative; width: fit-content; margin-inline: auto; }
+.title h1 { font: 500 53px/1.08 var(--font-notch); letter-spacing: -.03em; }
+.title svg { position: absolute; animation: twinkle 900ms var(--ease-in-out) infinite alternate; }
+.title .one { width: 32px; height: 32px; right: -46px; top: 2px; }
+.title .two { width: 32px; height: 32px; right: -66px; top: 32px; animation-delay: .3s; }
+.title .three { width: 32px; height: 32px; left: -36px; top: 72px; animation-delay: .5s; }
+@keyframes twinkle { from { transform: scale(1); opacity: 1; } to { transform: scale(.25); opacity: .25; } }
+
+.hero p { margin-top: 12px; font-size: 15px; line-height: 22px; letter-spacing: -.01em; color: var(--muted); }
+.actions { margin-top: 20px; display: flex; align-items: center; justify-content: center; gap: 24px; font: 500 14px/20px var(--font-text); }
+.split { display: flex; gap: 3.4px; color: #fff; transition: transform 100ms var(--ease-out); }
+.split:active { transform: scale(.98); }
+.split span, .split i { height: 48px; border-radius: 999px; background: var(--cobalt); display: grid; place-items: center; }
+.split span { min-width: 151px; padding: 0 20px; }
+.split i { width: 48px; transition: transform 220ms var(--ease-out), background-color 220ms var(--ease-out); }
+.see { padding: 12px 0; text-underline-offset: 4px; text-decoration: underline transparent; transition: text-decoration-color 200ms var(--ease-out); }
+@media (hover: hover) and (pointer: fine) {
+  .split:hover i { transform: translateX(-4px); background: var(--ink); }
+  .see:hover { text-decoration-color: currentColor; }
+}
+
+/* The fan */
+.fan li { position: relative; flex: none; }
+.fan img { width: 100%; height: 100%; object-fit: cover; border-radius: 14px; }
+.fan span {
+  position: absolute; left: 50%; bottom: 13px; translate: -50% 0; padding: 6px 11px; border-radius: 999px; background: #fff;
+  font: 400 12.5px/18px var(--font-text); color: var(--muted); white-space: nowrap;
+}
+.fan b { margin-right: 3px; font-weight: 500; color: var(--ink); }
+
+@media (min-width: 1080px) {
+  .fan { position: relative; width: var(--wrap); height: calc(340 * var(--u)); margin-inline: auto; }
+  .fan li {
+    position: absolute; left: calc(var(--x) * var(--u)); top: calc(var(--y) * var(--u));
+    width: calc(216 * var(--u)); height: calc(var(--h) * var(--u));
+    animation: spread 700ms var(--ease-back) 500ms backwards; transition: translate 220ms var(--ease-out);
+  }
+  .fan li:nth-child(3) { z-index: 3; }
+  .fan li:nth-child(2), .fan li:nth-child(4) { z-index: 2; }
+  @keyframes spread { from { transform: translateX(calc(var(--from) * var(--u))); } }
+  .fan span { opacity: 0; transition: opacity 220ms var(--ease-out); }
+  .fan li:nth-child(3) span { opacity: 1; }
+}
+@media (min-width: 1080px) and (hover: hover) and (pointer: fine) {
+  .fan li:hover { translate: 0 -10px; }
+  .fan:has(li:hover) span { opacity: 0; }
+  .fan li:hover span { opacity: 1 !important; }
+}
+
+@media (max-width: 1079px) {
+  .hero { padding-top: 128px; min-height: 418px; }
+  .title h1 { font-size: 54px; }
+  .title .two { display: none; }
+  .title .one { right: -30px; top: -18px; }
+  .title .three { left: -34px; top: 80px; width: 22px; height: 22px; }
+  .hero p { width: 600px; max-width: 100%; margin: 16px auto 0; font-size: 17px; line-height: 25px; }
+  .actions { margin-top: 24px; font-size: 16px; }
+  .split span, .split i { height: 52px; }
+  .split span { padding: 0 21px; }
+  .split i { width: 52px; }
+  .fan {
+    display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none;
+    padding-inline: calc((100% - var(--wrap)) / 2); scroll-padding-inline: calc((100% - var(--wrap)) / 2);
+  }
+  .fan::-webkit-scrollbar { display: none; }
+  .fan li { width: 240px; height: 314px; scroll-snap-align: start; }
+}
+@media (max-width: 639px) {
+  .hero { padding-top: 104px; min-height: 439px; }
+  .title h1 { font-size: clamp(38px, 11.8vw, 46px); line-height: 1.07; }
+  .title .one { right: -36px; top: -14px; }
+  .title .three { left: -32px; top: 122px; }
+  .hero p { margin-top: 14px; font-size: 16px; line-height: 24px; }
+  .actions { justify-content: center; gap: 20px; }
+  .split span { min-width: 0; font-size: 15px; }
+  .fan li { width: 236px; height: 308px; }
+}
+@media (max-width: 379px) { .actions { gap: 12px; } .split span { padding-inline: 15px; } }
+
+@media (prefers-reduced-motion: reduce) { .title svg { animation: none !important; } }

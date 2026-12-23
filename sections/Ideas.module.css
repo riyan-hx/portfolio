@@ -1,0 +1,59 @@
+.section { position: relative; height: calc(620 * var(--u)); }
+.words { padding-top: calc(172 * var(--u)); width: calc(352 * var(--u)); }
+.section .head { margin-bottom: 30px; }
+.section .head p { margin-top: 10px; line-height: 27px; font-size: calc(18 * var(--t)); }
+.link { min-width: 196px; min-height: 50px; color: var(--ink) !important; box-shadow: var(--sh-round); }
+
+/* --d is one design pixel of a 500 wide card. Colours belong to the place, not the card. */
+.deck { --d: var(--u); position: absolute; left: calc(480 * var(--u)); top: calc(144 * var(--u)); width: calc(500 * var(--d)); height: calc(320 * var(--d)); }
+.card, .hit { position: absolute; inset: 0; border-radius: 28px; transform: translate(calc(var(--x) * var(--d)), calc(var(--y) * var(--d))) rotate(var(--r)); }
+.card { z-index: var(--z); padding: calc(32 * var(--d)); background: var(--c); box-shadow: 0 8px 20px rgb(23 33 77 / .08); color: #1b2440; transition: transform 500ms var(--ease-out), background-color 250ms var(--ease-out), box-shadow 500ms var(--ease-out); }
+.card > * { display: block; transition: opacity 200ms var(--ease-out); }
+.card span { font-size: 14px; line-height: 20px; color: #39415a; }
+.card b { margin-top: 14px; font: 500 calc(30 * var(--t))/1.2 var(--font-head); letter-spacing: -.02em; color: var(--ink); }
+.card em { position: absolute; left: calc(32 * var(--d)); right: calc(32 * var(--d)); bottom: calc(30 * var(--d)); font: 500 16px/23px var(--font-text); letter-spacing: -.01em; }
+.card { --out: translate(38%, -8%) rotate(7deg); }
+.hit { --x: 0; --y: 0; --r: 2deg; z-index: 9; width: 100%; }
+.card[data-place='0'] { --x: 0; --y: 0; --r: 2deg; --c: #cfe3ff; --z: 5; box-shadow: 0 20px 44px rgb(23 33 77 / .18); }
+.card[data-place='1'] { --x: 42; --y: -14; --r: -4deg; --c: #ffe9a8; --z: 4; }
+.card[data-place='2'] { --x: 78; --y: -24; --r: -8deg; --c: #d5f3ea; --z: 3; }
+.card[data-place='3'] { --x: 102; --y: -30; --r: -11deg; --c: #e6dcff; --z: 2; }
+.card[data-place='4'] { --x: 118; --y: -34; --r: -13deg; --c: #ffd9e4; --z: 1; }
+.card:not([data-place='0']):not([data-leaving]) > * { opacity: 0; }
+.card[data-leaving] > * { opacity: 0; }
+.card[data-leaving] { animation: leave 500ms var(--ease-out); }
+@keyframes leave {
+  0% { z-index: 6; transform: translate(0, 0) rotate(2deg); background: #cfe3ff; }
+  45% { z-index: 6; transform: var(--out); }
+  46% { z-index: 1; }
+  100% { z-index: 1; transform: translate(calc(var(--x) * var(--d)), calc(var(--y) * var(--d))) rotate(var(--r)); }
+}
+.section .note { position: absolute; left: calc(480 * var(--d)); top: calc(329 * var(--d)); z-index: 8; }
+
+@media (max-width: 1079px) {
+  .card { --out: translate(-46%, -6%) rotate(-8deg); }
+  .section { height: auto; padding-top: 60px; padding-bottom: 40px; }
+  .words { width: auto; padding: 0; }
+  .section .head { margin-bottom: 0; }
+  .section .head p { margin-top: 6px; font-size: 17px; line-height: 23px; max-width: 540px; }
+  .deck { --d: calc(.947 * var(--u)); position: relative; left: calc(78 * var(--u)); top: 0; margin: 74px 0 0; }
+  .section .note { top: calc(334 * var(--d)); }
+  .more { margin-top: calc(90 * var(--u)); }
+}
+@media (max-width: 639px) {
+  .section { padding-top: 44px; padding-bottom: 28px; }
+  .section .head p { font-size: 16px; }
+  .deck { --d: var(--u); width: calc(297 * var(--u)); height: calc(290 * var(--u)); left: calc(8 * var(--u)); margin-top: 42px; }
+  .card { padding: calc(26 * var(--u)) calc(24 * var(--u)); }
+  .card span { line-height: 17px; }
+  .card b { margin-top: 18px; font-size: clamp(18px, 5.9vw, 24px); line-height: 1.5; }
+  .card:not([data-place='0']) { --y: 1; }
+  .card em { left: calc(24 * var(--u)); right: calc(24 * var(--u)); bottom: calc(24 * var(--u)); font-size: 15px; line-height: 20px; }
+  .card[data-place='1'] { --x: 9; --r: -3deg; }
+  .card[data-place='2'] { --x: 17; --r: -5deg; }
+  .card[data-place='3'] { --x: 24; --r: -7deg; }
+  .card[data-place='4'] { --x: 30; --r: -8.5deg; }
+  .section .note { left: calc(214 * var(--u)); top: calc(324 * var(--u)); }
+  .more { margin-top: calc(90 * var(--u)); }
+  .more a { width: 100%; min-height: 52px; }
+}

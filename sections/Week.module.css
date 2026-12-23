@@ -1,0 +1,46 @@
+/* The steps are placed against the section itself, so li.offsetTop is measured from its top. */
+.section { position: relative; }
+.steps { position: static; }
+.section li i { display: grid; place-items: center; border-radius: 50%; background: #fff; color: var(--cobalt); box-shadow: var(--sh-step); }
+.section li i[data-last] { background: var(--peach); }
+.section li span { font: 500 15px/20px var(--font-text); color: var(--cobalt); }
+.section li p { color: var(--muted); }
+.section li { transition: opacity 300ms var(--ease-out), transform 300ms var(--ease-out); }
+.section[data-live] li:not([data-in]) { opacity: 0; transform: translateY(12px); }
+
+@media (min-width: 1080px) {
+  .section { --o: calc(50% - 720 * var(--u)); height: calc(1120 * var(--u)); overflow-x: clip; }
+  .title { position: absolute; left: calc(var(--o) + 160 * var(--u)); top: calc(102 * var(--u)); font-size: calc(40 * var(--t)); line-height: 1.075; }
+  .line { position: absolute; left: calc(var(--o) + 470 * var(--u)); top: 0; width: calc(530 * var(--u)); height: calc(1120 * var(--u)); overflow: visible; stroke-width: 7; stroke-linecap: round; }
+  .bar { display: none; }
+  .section li { position: absolute; left: calc(var(--o) + var(--x) * var(--u)); top: calc(var(--y) * var(--u)); }
+  .section li i { width: calc(76 * var(--u)); height: calc(76 * var(--u)); }
+  .section li div { position: absolute; left: calc(100 * var(--u)); top: calc(-13 * var(--u)); width: calc(290 * var(--u)); }
+  .section li[data-left] div { left: auto; right: calc(100 * var(--u)); text-align: right; }
+  .section li h3 { margin-top: 2px; font-size: calc(28 * var(--t)); line-height: 34px; }
+  .section li p { margin-top: 3px; font-size: calc(17 * var(--t)); line-height: 24px; }
+  .section li[data-left] p { padding-left: 12px; }
+}
+@media (max-width: 1079px) {
+  .section { padding: 60px calc((100% - var(--wrap)) / 2) 40px; }
+  .title { margin-bottom: 22px; }
+  .line { display: none; }
+  .body { position: relative; }
+  .section li { position: static; display: flex; gap: 18px; min-height: 108px; }
+  .section li:last-child { min-height: 76px; }
+  .section li i { position: relative; flex: none; width: 54px; height: 54px; }
+  .section li i svg { width: 24px; height: 24px; }
+  .section li h3 { margin-top: 3px; font-size: 24px; line-height: 30px; }
+  .section li p { margin-top: 2px; font-size: 16px; line-height: 24px; }
+  .bar { position: absolute; left: 25px; top: 27px; bottom: 49px; width: 4px; border-radius: 4px; background: rgb(29 67 216 / .12); }
+  .bar span { display: block; height: 100%; border-radius: 4px; background: var(--cobalt); transform-origin: 0 0; }
+}
+@media (max-width: 639px) {
+  .section { padding-block: 44px 24px; }
+  .title { margin-bottom: 18px; }
+  .section li { min-height: 127px; }
+  .section li:nth-child(4) { min-height: 104px; }
+  .section li:last-child { min-height: 92px; }
+  .section li h3 { font-size: 23px; }
+  .bar { bottom: 65px; }
+}

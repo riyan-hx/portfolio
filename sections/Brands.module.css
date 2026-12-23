@@ -1,0 +1,18 @@
+.brands { padding-top: 20px; min-height: 118px; }
+.brands p { text-align: center; font-size: 14px; line-height: 20px; color: var(--muted); }
+.ribbon { width: var(--wrap); margin: 14px auto 0; -webkit-mask: linear-gradient(90deg, transparent, #000 90px calc(100% - 90px), transparent); mask: linear-gradient(90deg, transparent, #000 90px calc(100% - 90px), transparent); }
+.ribbon li { position: relative; width: 196px; height: 64px; display: grid; place-items: center; }
+.ribbon img { grid-area: 1 / 1; width: 112px; height: 42px; object-fit: contain; transition: opacity 250ms var(--ease-back), transform 250ms var(--ease-back); }
+.ribbon li:not(.single) img:last-of-type { opacity: 0; }
+.ribbon li:not(.single) picture:last-of-type img { opacity: 0; }
+.ribbon li:not(.single) picture:first-of-type img { opacity: 1; }
+@media (hover: hover) and (pointer: fine) {
+  .ribbon li:hover img { transform: scale(1.12); }
+  .ribbon li:not(.single):hover > img:first-of-type, .ribbon li:not(.single):hover picture:first-of-type img { opacity: 0; }
+  .ribbon li:not(.single):hover > img:last-of-type, .ribbon li:not(.single):hover picture:last-of-type img { opacity: 1; }
+}
+@media (max-width: 1079px) {
+  .brands { padding-top: 40px; min-height: 160px; }
+  .ribbon { width: 100%; margin-top: 24px; }
+}
+@media (max-width: 639px) { .brands { padding-top: 32px; min-height: 150px; } }

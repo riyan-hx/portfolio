@@ -1,0 +1,63 @@
+.section {
+  --closed: calc(192 * var(--u)); --open: calc(496 * var(--u)); --h: 440px;
+  --tall: 344px; --short: 240px; --img: calc(516 * var(--u)); --gap: calc(16 * var(--u));
+  padding-top: 76px; padding-bottom: 28px;
+}
+.row { display: flex; gap: var(--gap); }
+.card {
+  position: relative; flex: none; width: var(--closed); height: var(--h); border-radius: 26px; background: #fff; overflow: hidden; box-shadow: var(--sh-year); cursor: pointer;
+  transition: width 450ms var(--ease-out), height 450ms var(--ease-out), box-shadow 450ms var(--ease-out);
+}
+.card[data-open] { width: var(--open); box-shadow: var(--sh-year-open); cursor: default; }
+.photo { position: absolute; left: 10px; right: 10px; top: 10px; height: var(--tall); border-radius: 18px; overflow: hidden; transition: height 450ms var(--ease-out); }
+.card[data-open] .photo { height: var(--short); }
+/* The picture keeps one size and slides, so it never stretches while the card grows. */
+.photo img { position: absolute; left: 0; top: 0; width: var(--img); max-width: none; height: var(--tall); object-fit: cover; transform: translateX(calc(var(--shift) * -1 * var(--u))); transition: transform 450ms var(--ease-out); }
+.card[data-open] .photo img { transform: translate(calc(-20 * var(--u)), calc((var(--short) - var(--tall)) * .3)); }
+
+.meta { position: absolute; left: 18px; top: 370px; transition: transform 450ms var(--ease-out); }
+.meta p { font-size: 15px; line-height: 21px; color: var(--cobalt); }
+.meta h3 { font-size: 19px; line-height: 26px; margin-top: 1px; transform-origin: 0 0; transition: transform 450ms var(--ease-out); white-space: nowrap; }
+.meta button { font: inherit; letter-spacing: inherit; }
+.meta button::after { content: ''; position: absolute; inset: -400px; }
+.meta button:focus-visible { outline: none; }
+.card:has(button:focus-visible) { outline: 2px solid var(--cobalt); outline-offset: 3px; }
+.card[data-open] .meta { transform: translateY(-104px); }
+.card[data-open] .meta h3 { transform: scale(1.26); }
+
+.more { position: absolute; left: 18px; top: 326px; width: calc(var(--open) - 36px); opacity: 0; visibility: hidden; font-size: 15px; line-height: 22px; color: var(--muted); transition: opacity 200ms var(--ease-out), visibility 0s 200ms; }
+.card[data-open] .more { opacity: 1; visibility: visible; transition: opacity 300ms var(--ease-out) 150ms, visibility 0s; }
+.means { width: fit-content; margin-top: 10px; padding: 6px 12px; border-radius: 16px; background: var(--cobalt-light); color: var(--cobalt); font: 500 15px/21px var(--font-head); letter-spacing: -.02em; }
+
+@media (max-width: 1079px) {
+  .section { --closed: calc(128 * var(--u)); --open: calc(340 * var(--u)); --gap: calc(10 * var(--u)); --img: calc(400 * var(--u)); --tall: 360px; --short: 230px; padding-top: 60px; padding-bottom: 40px; }
+  .section > div:first-child { margin-bottom: 20px; }
+  .photo { left: 8px; right: 8px; top: 8px; }
+  .photo img { transform: translateX(calc(var(--shift) * -.8 * var(--u))); }
+  .meta { left: 14px; top: 380px; }
+  .meta h3 { font-size: clamp(12px, 1.8vw, 15px); line-height: 24px; }
+  .card[data-open] .meta { transform: translateY(-132px); }
+  .card[data-open] .meta h3 { transform: scale(1.5); }
+  .more { top: 304px; }
+}
+@media (max-width: 639px) {
+  .section { --h: 88px; --img: calc(338 * var(--u)); --openh: calc(200 * var(--u) + 205px); padding-top: 44px; padding-bottom: 28px; }
+  .row { flex-direction: column; gap: 10px; }
+  .card, .card[data-open] { width: 100%; }
+  .card { height: 88px; }
+  .card[data-open] { height: var(--openh); }
+  .photo, .card[data-open] .photo { inset: 0; height: auto; }
+  .photo { inset: 0; border-radius: 0; }
+  .photo img, .card[data-open] .photo img {
+    left: 10px; top: 10px; width: calc(338 * var(--u)); height: calc(200 * var(--u)); border-radius: 18px;
+    transform: none; transform-origin: 0 0; transition: width 450ms var(--ease-out), height 450ms var(--ease-out);
+  }
+  .card:not([data-open]) .photo img { left: 8px; top: 8px; width: 72px; height: 72px; }
+  .meta { left: 96px; top: 20px; }
+  .meta h3 { font-size: 19px; }
+  .card[data-open] .meta { transform: translate(-76px, calc(200 * var(--u) + 2px)); }
+  .card[data-open] .meta h3 { transform: scale(1.16); }
+  .more { left: 20px; top: calc(200 * var(--u) + 78px); width: calc(100% - 40px); }
+  .means { font-size: 14px; line-height: 19px; margin-top: 12px; }
+}
+@media (max-width: 359px) { .section { --openh: calc(200 * var(--u) + 230px); } }

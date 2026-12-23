@@ -1,0 +1,20 @@
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  min-height: 48px; padding: 12px 22px; border-radius: 999px;
+  font: 500 16px/21px var(--font-text); text-align: center; white-space: nowrap;
+  transition: background-color 200ms var(--ease-out), color 200ms var(--ease-out), filter 200ms var(--ease-out), transform 100ms var(--ease-out);
+}
+.btn:active { transform: scale(.98); }
+.primary { background: var(--cobalt); color: #fff; }
+.secondary { background: var(--cobalt-light); color: var(--cobalt); }
+.white { background: #fff; color: var(--cobalt); }
+.gradient {
+  background: var(--cobalt) url('/img/button-gradient-blue-640.webp') center / 100% 100%;
+  color: #fff; box-shadow: var(--sh-button);
+}
+@media (hover: hover) and (pointer: fine) {
+  .primary:hover { background: #1738bb; }
+  .secondary:hover { background: #c9d9ff; }
+  .white:hover { background: var(--nav-highlight); }
+  .gradient:hover { filter: brightness(1.1) saturate(1.05); }
+}

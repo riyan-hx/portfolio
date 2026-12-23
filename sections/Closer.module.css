@@ -1,0 +1,41 @@
+.section { padding-top: 76px; padding-bottom: 80px; }
+.grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: calc(17 * var(--u)); }
+.card { position: relative; display: block; min-height: calc(372 * var(--u)); padding: 10px; border-radius: 28px; background: var(--panel); }
+.pic { display: block; height: calc(250 * var(--u)); border-radius: 20px; overflow: hidden; isolation: isolate; }
+.pic img { width: 100%; height: 100%; object-fit: cover; transition: transform 250ms var(--ease-out); }
+.tile { display: flex; flex-direction: column; justify-content: space-between; height: 100%; padding: 24px; background: var(--cobalt); color: #fff; font-size: 17px; line-height: 24px; }
+.tile b { font: 500 54px/1 var(--font-head); letter-spacing: -.03em; transform-origin: 0 100%; transition: transform 250ms var(--ease-out); }
+.text { display: block; padding: 22px 60px 14px 14px; }
+.text h3 { font-size: 24px; line-height: 30px; }
+.text > span { display: block; margin-top: 3px; margin-right: -60px; font-size: 16px; line-height: 24px; color: var(--muted); }
+.card i { position: absolute; right: 20px; top: calc(250 * var(--u) + 36px); width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; background: #fff; color: var(--cobalt); transition: background-color 250ms var(--ease-out), color 250ms var(--ease-out); }
+@media (hover: hover) and (pointer: fine) {
+  .card:hover .pic img { transform: scale(1.06); }
+  .card:hover .tile b { transform: scale(1.111); }
+  .card:hover i { background: var(--cobalt); color: #fff; }
+}
+@media (max-width: 1079px) {
+  .section { padding-top: 60px; padding-bottom: 40px; }
+  .section > div:first-child { margin-bottom: 20px; }
+  .grid { gap: 12px; }
+  .card { min-height: 290px; background: #fff; box-shadow: var(--sh-year); }
+  .pic { height: calc(164 * var(--u)); border-radius: 18px; }
+  .tile { padding: 16px; font-size: clamp(11px, 1.35vw, 13px); line-height: 18px; }
+  .tile b { font-size: 36px; }
+  .text { padding: 14px 6px 8px; }
+  .text h3 { font-size: 21px; line-height: 26px; }
+  .text > span { margin-right: 0; font-size: 15px; line-height: 20px; }
+  .card i { display: none; }
+}
+@media (max-width: 639px) {
+  .section { padding-top: 44px; padding-bottom: 28px; }
+  .grid { grid-template-columns: 1fr; }
+  .card { display: flex; align-items: center; min-height: 118px; }
+  .pic { flex: none; width: calc(134 * var(--u)); height: 98px; border-radius: 14px; }
+  .tile { padding: 10px; font-size: 9px; line-height: 12px; }
+  .tile b { font-size: 22px; }
+  .text { flex: 1; padding: 0 40px 0 14px; }
+  .text h3 { font-size: 20px; }
+  .text > span { font-size: 14px; line-height: 19px; }
+  .card i { display: grid; right: 8px; top: 50%; translate: 0 -50%; background: none; }
+}
