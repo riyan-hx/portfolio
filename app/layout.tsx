@@ -16,6 +16,8 @@ const hand = Gochi_Hand({ subsets: ['latin'], weight: '400', variable: '--f-hand
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
+  // The preview stays out of search results.
+  robots: process.env.NEXT_PUBLIC_BASE ? { index: false, follow: false } : undefined,
   icons: { icon: [{ url: '/favicon.ico', sizes: '48x48' }, { url: '/icon-192.png', sizes: '192x192', type: 'image/png' }], apple: '/apple-icon.png' },
 }
 export const viewport: Viewport = { themeColor: '#fbfcff', colorScheme: 'light' }

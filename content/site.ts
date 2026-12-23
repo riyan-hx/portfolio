@@ -1,6 +1,6 @@
 export const site = {
   name: 'Riyan',
-  url: 'https://riyan.lumid.in',
+  url: process.env.NEXT_PUBLIC_SITE_URL || 'https://riyan.lumid.in',
   whatsappNumber: '918590174679',
   city: 'Kozhikode',
   jobTitle: 'UI/UX and brand designer',
