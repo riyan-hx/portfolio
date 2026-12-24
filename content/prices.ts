@@ -16,6 +16,10 @@ export const SITE = {
   shop: { design: 35000, build: 50000 },
 }
 
+// Picking two or more things: the biggest one is full price and every other one is this much off.
+// Kept this way round so adding something can never make the total go down.
+export const COMBO = 10
+
 export const inr = (n: number) => '₹' + new Intl.NumberFormat('en-IN').format(n)
 
 export type Size = keyof typeof SITE

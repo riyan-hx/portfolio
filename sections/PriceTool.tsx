@@ -1,17 +1,18 @@
 'use client'
 import { useState } from 'react'
-import { extras, needs, SITE, sizes } from '@/content/prices'
+import { COMBO, extras, inr, needs, SITE, sizes } from '@/content/prices'
 import { NeedIcon, Tick } from '@/components/ui/Icons'
 import { look } from '@/components/ui/Button'
 import { SectionHead } from '@/components/ui/SectionHead'
 import { WaLink } from '@/components/ui/WaLink'
 import { track } from '@/lib/analytics'
-import { money, quoteMessage, rows, start, toggle, total, totalText } from '@/lib/price'
+import { money, quoteMessage, rows, saving, start, toggle, total, totalText } from '@/lib/price'
 import s from './PriceTool.module.css'
 
 export function PriceTool() {
   const [q, setQ] = useState(start)
   const list = rows(q)
+  const off = saving(q)
 
   return (
     <section className={`wrap ${s.section}`} data-section="top">
@@ -19,7 +20,7 @@ export function PriceTool() {
       <div className={s.panel}>
         <div className={s.options}>
           <fieldset>
-            <legend>Tick everything you need</legend>
+            <legend>Tick everything you need <span className={s.offer}>{COMBO}% off every extra</span></legend>
             <div className={s.tiles}>
               {needs.map((n) => (
                 <label key={n.key} className={s.tile}>
@@ -63,8 +64,10 @@ export function PriceTool() {
             <>
               <ul>
                 {list.map((r) => <li key={r.text}><span>{r.text}</span><b>{money(r.amount, r.from)}</b></li>)}
+                {off > 0 && <li key="combo" className={s.combo}><span>Combo discount</span><b>−{inr(off)}</b></li>}
               </ul>
               <p className={s.total} data-from={list.some((r) => r.from) ? '' : undefined}><span key={totalText(q)}>{totalText(q)}</span></p>
+              <p className={s.hint}>{off > 0 ? `${COMBO}% off everything but the biggest item.` : `Add one more and get ${COMBO}% off the smaller one.`}</p>
               <p className={s.half}>Half to start, the rest when it’s ready.</p>
               <WaLink message={quoteMessage(q)} place="price tool" className={look('white', s.send)} onClick={() => track('quote_send', { total: total(q) })}>Talk about this on WhatsApp</WaLink>
             </>
@@ -74,7 +77,7 @@ export function PriceTool() {
               <span className="not-desktop">Tick something above and the price shows up here.</span>
             </p>
           )}
-          <p className="sr" role="status">{list.length ? `Total: ${totalText(q)}` : 'Nothing ticked'}</p>
+          <p className="sr" role="status">{list.length ? `Total: ${totalText(q)}${off ? `, with ${inr(off)} combo discount` : ''}` : 'Nothing ticked'}</p>
         </div>
       </div>
       <dl className={s.extras}>

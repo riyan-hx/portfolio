@@ -8,7 +8,7 @@ import images from '@/lib/images.json'
 import { nextProjects, projectCount, projects } from '@/content/projects'
 import { game, start as gameStart, type Game } from '@/lib/game'
 import { start as planStart, view, withArticle } from '@/lib/planner'
-import { quoteMessage, rows, start, toggle, totalText, type Quote } from '@/lib/price'
+import { quoteMessage, rows, saving, start, toggle, total, totalText, type Quote } from '@/lib/price'
 import { clean, testMessage, wa } from '@/lib/whatsapp'
 
 const q = (x: Partial<Quote>): Quote => ({ ...start, ...x })
@@ -18,10 +18,10 @@ describe('price tool', () => {
   it.each([
     ['default', q({}), '₹15,000'],
     ['simple, design only', q({ build: false }), '₹10,000'],
-    ['business and logo', q({ size: 'business', logo: true }), '₹42,000'],
-    ['four without a site', q({ website: false, ...four }), '₹63,000'],
-    ['business and four', q({ size: 'business', ...four }), '₹93,000'],
-    ['shop and four', q({ size: 'shop', ...four }), 'From ₹1,13,000'],
+    ['business and logo', q({ size: 'business', logo: true }), '₹40,800'],
+    ['four without a site', q({ website: false, ...four }), '₹60,200'],
+    ['business and four', q({ size: 'business', ...four }), '₹87,200'],
+    ['shop and four', q({ size: 'shop', ...four }), 'From ₹1,06,700'],
     ['default, then build only', toggle(start, 'buildOnly'), '₹10,000'],
   ])('%s', (_, state, sum) => expect(totalText(state)).toBe(sum))
 
@@ -40,7 +40,18 @@ describe('price tool', () => {
   })
   it('puts the choices in the message', () => {
     expect(quoteMessage(q({ logo: true }))).toBe(
-      'Hi Riyan, I picked what I need on your site. Can we talk about the price?\n\nSimple website, designed and built: ₹15,000\nLogo and brand kit: ₹12,000\nTotal: ₹27,000')
+      'Hi Riyan, I picked what I need on your site. Can we talk about the price?\n\nSimple website, designed and built: ₹15,000\nLogo and brand kit: ₹12,000\nCombo discount: −₹1,200\nTotal: ₹25,800')
+  })
+  it('never gets cheaper when something is added, and one item has no discount', () => {
+    const keys = ['app', 'logo', 'brochure', 'social'] as const
+    for (const size of ['simple', 'business', 'shop'] as const)
+      for (const build of [true, false])
+        for (const base of [{ website: true }, { website: false }, { website: false, buildOnly: true }])
+          for (let m = 0; m < 16; m++) {
+            const s = q({ size, build, ...base, ...Object.fromEntries(keys.map((k, i) => [k, Boolean(m & (1 << i))])) })
+            if (rows(s).length === 1) expect(saving(s)).toBe(0)
+            for (const k of keys) if (!s[k]) expect(total(toggle(s, k))).toBeGreaterThan(total(s))
+          }
   })
 })
 

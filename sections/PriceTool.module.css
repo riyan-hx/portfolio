@@ -50,6 +50,9 @@
 .total { margin-top: 10px; padding-top: 22px; border-top: 1px solid rgb(255 255 255 / .35); font: 500 60px/58px var(--font-head); letter-spacing: -.03em; white-space: nowrap; }
 .total span { display: inline-block; animation: in 200ms var(--ease-out); }
 .total[data-from] { font-size: 48px; }
+.quote .combo { margin-top: 6px; font-weight: 500; color: #ffd9c4; }
+.hint { margin-top: 6px; font-size: 15px; line-height: 22px; }
+.offer { display: inline-block; margin-left: 8px; padding: 3px 10px; border-radius: 999px; background: var(--cobalt-light); font: 500 13px/18px var(--font-text); letter-spacing: 0; color: var(--cobalt); white-space: nowrap; }
 .half { margin-top: 2px; font-size: 15px; line-height: 22px; }
 .quote .send { margin-top: 8px; color: var(--ink); }
 .empty { margin-top: auto; padding-bottom: 12px; font: 500 24px/32px var(--font-head); letter-spacing: -.01em; }
@@ -80,6 +83,7 @@
   .section .head h1 { font-size: clamp(33px, 10.26vw, 40px); line-height: 1.1; }
   .section .head p { margin-top: 13px; font-size: clamp(14px, 4.1vw, 16px); }
   .panel { padding: 22px 8px 8px; border-radius: 32px; }
+  .offer { margin: 6px 0 0; }
   .options { padding: 0 4px; }
   .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 16px; }
   .tile { padding: 16px 10px 10px 12px; }
