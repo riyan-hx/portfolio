@@ -1,14 +1,15 @@
 'use client'
 import { useEffect, useState } from 'react'
-import { filters, projects } from '@/content/projects'
+import { filters } from '@/content/filters'
+import type { CardProject } from '@/content/projects'
 import { ProjectCard } from '@/components/ui/ProjectCard'
 import { SectionHead } from '@/components/ui/SectionHead'
 import s from './WorkFilter.module.css'
 
 type Key = (typeof filters)[number]['key']
-const match = (key: Key) => projects.filter((p) => key === 'all' || p.kind === key)
 
-export function WorkFilter() {
+export function WorkFilter({ projects }: { projects: CardProject[] }) {
+  const match = (key: Key) => projects.filter((p) => key === 'all' || p.kind === key)
   const [show, setShow] = useState<Key>('all')
   const [said, say] = useState('')
 
@@ -40,8 +41,8 @@ export function WorkFilter() {
         {projects.map((p, i) => {
           const off = show !== 'all' && p.kind !== show
           return (
-            <div key={p.id} className={s.cell} data-off={off ? '' : undefined} inert={off}>
-              <ProjectCard p={p} href={p.href} level="h2" first={i === 0} />
+            <div key={p.slug} className={s.cell} data-off={off ? '' : undefined} inert={off}>
+              <ProjectCard p={p} level="h2" first={i === 0} />
             </div>
           )
         })}

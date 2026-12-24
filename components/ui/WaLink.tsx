@@ -3,9 +3,9 @@ import type { AnchorHTMLAttributes } from 'react'
 import { track } from '@/lib/analytics'
 import { wa } from '@/lib/whatsapp'
 
-type Props = { message: string; place: string } & AnchorHTMLAttributes<HTMLAnchorElement>
+type Props = { message: string; place: string; page?: string } & AnchorHTMLAttributes<HTMLAnchorElement>
 
-export function WaLink({ message, place, onClick, ...rest }: Props) {
+export function WaLink({ message, place, page, onClick, ...rest }: Props) {
   return (
     <a
       {...rest}
@@ -13,7 +13,7 @@ export function WaLink({ message, place, onClick, ...rest }: Props) {
       target="_blank"
       rel="noopener noreferrer"
       onClick={(e) => {
-        track('whatsapp_click', { place, page: location.pathname })
+        track('whatsapp_click', { place, page: page ?? location.pathname })
         onClick?.(e)
       }}
     />

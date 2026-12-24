@@ -72,7 +72,7 @@ export function Footer() {
       <nav className={s.links} aria-label="Footer">
         <ul>
           {pages.map((p) => (
-            <li key={p.key}>{path.startsWith(p.href) ? <span aria-current="page">{p.label}</span> : <PageLink href={p.href}>{p.label}</PageLink>}</li>
+            <li key={p.key}>{path === p.href ? <span aria-current="page">{p.label}</span> : <PageLink href={p.href} aria-current={path.startsWith(p.href) ? true : undefined}>{p.label}</PageLink>}</li>
           ))}
         </ul>
         <ul>

@@ -11,5 +11,7 @@ export const messages = {
   both: 'Hi Riyan, I want design and build for my website.',
   build: 'Hi Riyan, I want build only for my website.',
   quote: 'Hi Riyan, I picked what I need on your site. Can we talk about the price?',
+  // The space at the end lets the visitor finish the sentence.
+  project: (name: string) => `Hi Riyan, I saw your ${name} project. I need something like it for `,
   postcard: 'Hi Riyan, got your postcard. My website is ',
 }

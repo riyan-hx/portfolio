@@ -1,17 +1,21 @@
 // On Windows, Next writes out/work/__next.work/__PAGE__.txt but the site asks for
 // out/work/__next.work.__PAGE__.txt. Put the files where they are asked for.
 // On Linux and Mac there is nothing to move.
-import { readFileSync, readdirSync, renameSync, rmdirSync, writeFileSync } from 'node:fs'
-import { join } from 'node:path'
+import { readFileSync, readdirSync, renameSync, rmSync, writeFileSync } from 'node:fs'
+import { join, relative, sep } from 'node:path'
 
 function flatten(folder) {
   for (const e of readdirSync(folder, { withFileTypes: true })) {
     if (!e.isDirectory() || e.name === '_next' || e.name === 'img') continue
     const at = join(folder, e.name)
-    flatten(at)
-    if (!e.name.startsWith('__next.')) continue
-    for (const f of readdirSync(at)) renameSync(join(at, f), join(folder, `${e.name}.${f}`))
-    rmdirSync(at)
+    if (!e.name.startsWith('__next.')) { flatten(at); continue }
+    // Project pages are nested deeper: __next.work/$d$slug/__PAGE__.txt.
+    const inside = readdirSync(at, { recursive: true, withFileTypes: true }).filter((f) => f.isFile())
+    for (const f of inside) {
+      const from = join(f.parentPath, f.name)
+      renameSync(from, join(folder, `${e.name}.${relative(at, from).split(sep).join('.')}`))
+    }
+    rmSync(at, { recursive: true })
   }
 }
 flatten('out')

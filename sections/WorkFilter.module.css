@@ -14,7 +14,7 @@
   .section { padding-top: 128px; padding-bottom: 52px; }
   .section .head { margin-bottom: 14px; }
   .chips { margin-bottom: 24px; }
-  .grid { gap: 14px; }
+  .grid { gap: 12px; }
   .cell { animation: in 220ms var(--ease-out); }
   .cell[data-off] { display: none; }
   @keyframes in { from { opacity: 0; } }

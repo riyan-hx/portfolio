@@ -1,0 +1,639 @@
+[
+  {
+    "slug": "popees",
+    "published": true,
+    "home": true,
+    "title": "Popees",
+    "kind": "websites",
+    "subtitle": "Website for a brand owner",
+    "left": "popees-left",
+    "main": "mockup-popees",
+    "right": "popees-right",
+    "headline": [
+      "The person first.",
+      "Then the brand."
+    ],
+    "intro": "A one-page website for Shaju Thomas, Chairman and Managing Director of Popees Baby Care.",
+    "alt": "Popees website on a laptop",
+    "facts": {
+      "What it is": "One-page website",
+      "Who it’s for": "Shaju Thomas, Popees Baby Care",
+      "What I did": "Page design",
+      "Size": "6 sections, desktop"
+    },
+    "idea": {
+      "title": [
+        "People look up",
+        "the owner too."
+      ],
+      "text": "Some people check who runs a brand before they trust it. This page gives them one clear answer, instead of a few scattered posts."
+    },
+    "fiveSeconds": [
+      {
+        "time": "1 second",
+        "title": "Who it is",
+        "text": "The name runs the full width of the first screen."
+      },
+      {
+        "time": "3 seconds",
+        "title": "What they do",
+        "text": "Job title and brand, in one short line."
+      },
+      {
+        "time": "5 seconds",
+        "title": "Where to go",
+        "text": "One button at the top: Get connected."
+      }
+    ],
+    "wide": {
+      "type": "scroll-window",
+      "title": "Scroll the whole page",
+      "handwritten": "go on, scroll it",
+      "items": [
+        {
+          "image": "popees-full-page",
+          "alt": "Popees full page"
+        }
+      ]
+    },
+    "details": [
+      {
+        "title": "Short talks, easy to find",
+        "text": "Posts that get lost in a feed sit together in one row here.",
+        "image": "popees-talks",
+        "alt": "Popees page, a row of four short talks",
+        "background": "#e9eefb",
+        "width": "90%"
+      },
+      {
+        "title": "Four ideas, four lines",
+        "text": "Each one is a heading and a sentence, so nobody has to read a wall of text.",
+        "image": "popees-principles",
+        "alt": "Popees page, four principles listed in white on black",
+        "background": "#111111",
+        "width": "100%"
+      }
+    ],
+    "priceLine": "website",
+    "seoTitle": "Popees: website for a brand owner, by Riyan"
+  },
+  {
+    "slug": "aviera",
+    "published": true,
+    "title": "Aviera",
+    "kind": "dashboards",
+    "subtitle": "Sales call dashboard",
+    "left": "aviera-calls",
+    "main": "mockup-aviera",
+    "right": "aviera-revenue",
+    "headline": [
+      "Every sales call,",
+      "on one screen."
+    ],
+    "intro": "A dashboard for teams that handle calls with both people and AI assistants.",
+    "alt": "Aviera sales call dashboard",
+    "facts": {
+      "What it is": "Dashboard",
+      "Who it’s for": "Sales and support teams",
+      "What I did": "Product and UI design",
+      "Size": "Web app, desktop"
+    },
+    "idea": {
+      "title": [
+        "Managers need the answer,",
+        "not more data."
+      ],
+      "text": "A call team makes a lot of numbers. This screen puts the few that need a decision at the top, and keeps the full list one step below."
+    },
+    "fiveSeconds": [
+      {
+        "time": "1 second",
+        "title": "How today is going",
+        "text": "Three numbers across the top, each with its own small chart."
+      },
+      {
+        "time": "3 seconds",
+        "title": "Where the money is",
+        "text": "Today’s revenue, split between AI and people."
+      },
+      {
+        "time": "5 seconds",
+        "title": "What needs fixing",
+        "text": "Risks written as plain sentences, not codes."
+      }
+    ],
+    "details": [
+      {
+        "title": "Where leads come from",
+        "text": "A map for the quick look, with exact numbers beside it.",
+        "image": "aviera-leads",
+        "alt": "Aviera map of where leads come from",
+        "background": "#e9eefb",
+        "width": "92%"
+      },
+      {
+        "title": "Every call, in rows",
+        "text": "Who called, who answered and how it went. The colour tag does the reading for you.",
+        "image": "aviera-calls",
+        "alt": "Aviera list of calls",
+        "background": "#e9eefb",
+        "width": "92%"
+      },
+      {
+        "title": "Money and risk, side by side",
+        "text": "Who brings in revenue on the left. What could lose it on the right.",
+        "image": "aviera-revenue",
+        "alt": "Aviera revenue and risks side by side",
+        "background": "#e9eefb",
+        "width": "80%"
+      }
+    ],
+    "note": "Names and numbers on these screens are samples.",
+    "priceLine": "app",
+    "seoTitle": "Aviera: sales call dashboard, by Riyan"
+  },
+  {
+    "slug": "wildora",
+    "published": true,
+    "home": true,
+    "title": "Wildora",
+    "kind": "websites",
+    "subtitle": "Website for an adventure park",
+    "left": "app-screen-1",
+    "main": "mockup-wildora",
+    "right": "app-screen-2",
+    "headline": [
+      "A day out,",
+      "planned on one page."
+    ],
+    "intro": "A website for an adventure park in Wayanad, from the first look to picking a pass.",
+    "alt": "Wildora adventure park website on a laptop",
+    "facts": {
+      "What it is": "One-page website",
+      "Who it’s for": "An adventure park in Wayanad",
+      "What I did": "Page design",
+      "Size": "Full page, desktop"
+    },
+    "idea": {
+      "title": [
+        "Fun to look at.",
+        "Easy to book."
+      ],
+      "text": "Families want to know what is there, what it costs and whether the kids will like it. The page answers those before it asks for anything."
+    },
+    "fiveSeconds": [
+      {
+        "time": "1 second",
+        "title": "Where it is",
+        "text": "Wayanad is in the headline, over a view of the hills."
+      },
+      {
+        "time": "3 seconds",
+        "title": "What you can do",
+        "text": "Rides, water and family zones, named in one line."
+      },
+      {
+        "time": "5 seconds",
+        "title": "Two ways in",
+        "text": "Explore Attractions, or Book This Weekend."
+      }
+    ],
+    "wide": {
+      "type": "wide-picture",
+      "title": "The first screen",
+      "items": [
+        {
+          "image": "game-site-3-adventure-park",
+          "alt": "First screen of the Wildora website"
+        }
+      ]
+    },
+    "details": [
+      {
+        "title": "People before rides",
+        "text": "The second screen is faces, not machines. It shows what the day feels like.",
+        "image": "wildora-moments",
+        "alt": "Wildora page with photos of visitors"
+      },
+      {
+        "title": "Passes you can compare",
+        "text": "Three passes side by side, each with its price and what’s inside.",
+        "image": "wildora-passes",
+        "alt": "Wildora page with three passes and their prices",
+        "background": "#e9eefb",
+        "height": "86%"
+      }
+    ],
+    "note": "Numbers and prices on these screens are samples.",
+    "priceLine": "website",
+    "seoTitle": "Wildora: website for an adventure park, by Riyan"
+  },
+  {
+    "slug": "lumix",
+    "published": true,
+    "title": "Lumix",
+    "kind": "websites",
+    "subtitle": "Landing page for a sales tool",
+    "left": "lumix-steps",
+    "main": "mockup-lumix",
+    "right": "lumix-product",
+    "headline": [
+      "Show the product.",
+      "Then ask for the call."
+    ],
+    "intro": "A landing page for a LinkedIn sales tool. This one is a concept redesign, not client work.",
+    "alt": "Lumix landing page on a monitor",
+    "facts": {
+      "What it is": "Landing page",
+      "Who it’s for": "Concept redesign",
+      "What I did": "Page design",
+      "Size": "One long page, desktop"
+    },
+    "idea": {
+      "title": [
+        "Buyers want to see it",
+        "before they book."
+      ],
+      "text": "Many software pages talk first and show later. Here the product sits right under the headline, large enough to read."
+    },
+    "fiveSeconds": [
+      {
+        "time": "1 second",
+        "title": "What it does",
+        "text": "The headline says the job and the place: outbound, on LinkedIn."
+      },
+      {
+        "time": "3 seconds",
+        "title": "What it looks like",
+        "text": "The product screen fills the rest of the first view."
+      },
+      {
+        "time": "5 seconds",
+        "title": "What to do",
+        "text": "Book a call, or watch the video."
+      }
+    ],
+    "details": [
+      {
+        "title": "The product is the picture",
+        "text": "No stock photos at the top. The campaign screen does the selling.",
+        "image": "lumix-product",
+        "alt": "Lumix first screen with the campaign screen under the headline",
+        "background": "#e9eefb",
+        "width": "86%"
+      },
+      {
+        "title": "How it works, as cards",
+        "text": "Each step has its own colour, so you can tell where you are.",
+        "image": "lumix-steps",
+        "alt": "Lumix page, the steps shown as coloured cards",
+        "background": "#e9eefb",
+        "width": "92%"
+      },
+      {
+        "title": "Ten features, one at a time",
+        "text": "A list on the left, and the one you picked on the right.",
+        "image": "lumix-list",
+        "alt": "Lumix page, a list of features with one picked",
+        "background": "#e9eefb",
+        "width": "92%"
+      }
+    ],
+    "note": "Names and numbers on these screens are samples.",
+    "priceLine": "website",
+    "seoTitle": "Lumix: landing page concept, by Riyan"
+  },
+  {
+    "slug": "trail-booking",
+    "published": true,
+    "home": true,
+    "title": "Trail booking",
+    "kind": "apps",
+    "subtitle": "App for sunrise walks",
+    "left": "app-screen-2",
+    "main": "mockup-trail-booking",
+    "right": "app-screen-1",
+    "headline": [
+      "Book a sunrise",
+      "in three screens."
+    ],
+    "intro": "A phone app for finding a morning walk in the hills and booking a place on it.",
+    "alt": "Trail booking app held up in front of the hills at sunrise",
+    "facts": {
+      "What it is": "Phone app",
+      "Who it’s for": "Concept app",
+      "What I did": "App design",
+      "Size": "3 main screens"
+    },
+    "idea": {
+      "title": [
+        "One question",
+        "on every screen."
+      ],
+      "text": "Where, when, and what do I show at the gate? Each screen answers one of those, and the main button is always near your thumb."
+    },
+    "fiveSeconds": [
+      {
+        "time": "1 second",
+        "title": "Where you’ll be",
+        "text": "The view fills the whole screen."
+      },
+      {
+        "time": "3 seconds",
+        "title": "If you can do it",
+        "text": "Hours, level and start time, in one row."
+      },
+      {
+        "time": "5 seconds",
+        "title": "What it costs",
+        "text": "The price is inside the button: Book for ₹1,200."
+      }
+    ],
+    "wide": {
+      "type": "three-phones",
+      "title": "The whole booking",
+      "items": [
+        {
+          "image": "trail-screen-1",
+          "title": "Pick a walk",
+          "text": "One view at a time, with the next ones waiting on the side.",
+          "alt": "Trail booking app, a walk called Sunrise ridge"
+        },
+        {
+          "image": "trail-screen-2",
+          "title": "See the climb",
+          "text": "The hill is the chart. Then you pick a day.",
+          "alt": "Trail booking app, the climb drawn as a chart with days to pick"
+        },
+        {
+          "image": "trail-screen-3",
+          "title": "Show your pass",
+          "text": "Everything you need at the gate, on one card.",
+          "alt": "Trail booking app, a booking pass with a barcode"
+        }
+      ]
+    },
+    "details": [],
+    "priceLine": "app",
+    "seoTitle": "Trail booking: app design concept, by Riyan"
+  },
+  {
+    "slug": "future-calicut",
+    "published": true,
+    "home": true,
+    "title": "Future Calicut",
+    "kind": "branding",
+    "subtitle": "Logo and event branding",
+    "left": "future-calicut-event-pass",
+    "main": "future-calicut-stage",
+    "right": "card-future-calicut",
+    "headline": [
+      "One letter,",
+      "seen across a whole event."
+    ],
+    "intro": "A logo and event branding for Future Calicut, from the stage screen to the shirts.",
+    "alt": "Future Calicut logo on a stage screen",
+    "facts": {
+      "What it is": "Logo and event branding",
+      "Who it’s for": "Future Calicut",
+      "What I did": "Logo and brand design",
+      "Size": "Stage, flags, kit and shirt"
+    },
+    "idea": {
+      "title": [
+        "It has to work",
+        "from the back row."
+      ],
+      "text": "An event logo is seen from far away, on a phone and on a shirt. So this is one bold F that stays readable at every size."
+    },
+    "fiveSeconds": [
+      {
+        "time": "1 second",
+        "title": "The F",
+        "text": "One shape, with no small details to lose."
+      },
+      {
+        "time": "3 seconds",
+        "title": "The mood",
+        "text": "Purple to pink to orange, on black or white."
+      },
+      {
+        "time": "5 seconds",
+        "title": "The name",
+        "text": "Future Calicut, set plain, so the mark does the work."
+      }
+    ],
+    "wide": {
+      "type": "picture-grid",
+      "title": "Where it shows up",
+      "items": [
+        {
+          "image": "brand-flags",
+          "alt": "Future Calicut flags along a path lined with palm trees"
+        },
+        {
+          "image": "brand-kit",
+          "alt": "Future Calicut bag, lanyard, notebook and pen"
+        },
+        {
+          "image": "print-logo-launch",
+          "alt": "A group of people holding the Future Calicut logo at its launch"
+        },
+        {
+          "image": "brand-shirt",
+          "alt": "White shirt with the Future Calicut logo on the back"
+        }
+      ]
+    },
+    "details": [],
+    "note": "The stage, flags, kit and shirt are mockups. The launch is a real photo.",
+    "priceLine": "logo",
+    "seoTitle": "Future Calicut: logo and event branding, by Riyan"
+  },
+  {
+    "slug": "planex",
+    "published": true,
+    "title": "PlaneX",
+    "kind": "branding",
+    "subtitle": "19-page company brochure",
+    "left": "planex-page-front",
+    "main": "planex-brochure-mockup",
+    "right": "planex-page-inside",
+    "headline": [
+      "A brochure made",
+      "for a phone screen."
+    ],
+    "intro": "19 pages for PlaneX Structures, a structural engineering firm in Calicut.",
+    "alt": "PlaneX brochure, front and back covers",
+    "facts": {
+      "What it is": "Company brochure",
+      "Who it’s for": "PlaneX Structures",
+      "What I did": "Layout and design",
+      "Size": "19 pages"
+    },
+    "idea": {
+      "title": [
+        "19 pages,",
+        "one job each."
+      ],
+      "text": "A brochure is often sent as a PDF and read on a phone. So the pages are tall, the headings are large, and each page has one job."
+    },
+    "fiveSeconds": [
+      {
+        "time": "1 second",
+        "title": "The kind of work",
+        "text": "One building fills the cover."
+      },
+      {
+        "time": "3 seconds",
+        "title": "What they do",
+        "text": "Consulting structural engineers, beside the logo."
+      },
+      {
+        "time": "5 seconds",
+        "title": "Where they are",
+        "text": "Calicut, Kerala, in the corner."
+      }
+    ],
+    "wide": {
+      "type": "page-strip",
+      "title": "Flip through it",
+      "handwritten": "swipe sideways",
+      "items": [
+        {
+          "image": "planex-p01",
+          "alt": "PlaneX brochure, page 1"
+        },
+        {
+          "image": "planex-p02",
+          "alt": "PlaneX brochure, page 2"
+        },
+        {
+          "image": "planex-p05",
+          "alt": "PlaneX brochure, page 5"
+        },
+        {
+          "image": "planex-p06",
+          "alt": "PlaneX brochure, page 6"
+        },
+        {
+          "image": "planex-p07",
+          "alt": "PlaneX brochure, page 7"
+        },
+        {
+          "image": "planex-p08",
+          "alt": "PlaneX brochure, page 8"
+        },
+        {
+          "image": "planex-p09",
+          "alt": "PlaneX brochure, page 9"
+        },
+        {
+          "image": "planex-p10",
+          "alt": "PlaneX brochure, page 10"
+        },
+        {
+          "image": "planex-p13",
+          "alt": "PlaneX brochure, page 13"
+        },
+        {
+          "image": "planex-p19",
+          "alt": "PlaneX brochure, page 19"
+        }
+      ]
+    },
+    "details": [
+      {
+        "title": "Four sectors, four pictures",
+        "text": "Residential, commercial, institutional and infrastructure, all on a single page.",
+        "image": "planex-page-inside",
+        "alt": "PlaneX brochure open at the projects and sectors pages"
+      },
+      {
+        "title": "Five steps, five words",
+        "text": "Understand, analyse, design, document, support.",
+        "image": "planex-p05",
+        "alt": "PlaneX brochure page listing the five steps",
+        "background": "#fff3eb",
+        "width": "62%",
+        "top": "9%"
+      }
+    ],
+    "priceLine": "brochure",
+    "seoTitle": "PlaneX: company brochure, by Riyan"
+  },
+  {
+    "slug": "medco",
+    "published": true,
+    "title": "MedCo",
+    "kind": "dashboards",
+    "subtitle": "Clinic dashboard",
+    "left": "mockup-medco",
+    "main": "mockup-medco",
+    "right": "mockup-medco",
+    "crops": true,
+    "headline": [
+      "One place to run",
+      "a clinic’s day."
+    ],
+    "intro": "A dashboard for appointments, patient records and daily numbers.",
+    "alt": "MedCo clinic dashboard on a desktop computer",
+    "facts": {
+      "What it is": "Dashboard",
+      "Who it’s for": "Clinics",
+      "What I did": "Product and UI design",
+      "Size": "3 main screens, desktop"
+    },
+    "idea": {
+      "title": [
+        "The front desk",
+        "has no time to search."
+      ],
+      "text": "Someone is standing there while you look for their details. So today’s list opens first, and the patient’s record is close by."
+    },
+    "fiveSeconds": [
+      {
+        "time": "1 second",
+        "title": "Who is waiting",
+        "text": "It’s the first number on the screen."
+      },
+      {
+        "time": "3 seconds",
+        "title": "How full the day is",
+        "text": "One bar shows the slots already taken."
+      },
+      {
+        "time": "5 seconds",
+        "title": "Who is next",
+        "text": "Today’s appointments, with status and payment."
+      }
+    ],
+    "wide": {
+      "type": "picture-in-panel",
+      "title": "The dashboard",
+      "items": [
+        {
+          "image": "medco-dashboard",
+          "alt": "MedCo dashboard"
+        }
+      ]
+    },
+    "details": [
+      {
+        "title": "Four doctors, one day",
+        "text": "Each doctor has a column, so a free slot is easy to spot.",
+        "image": "medco-calendar",
+        "alt": "MedCo calendar with a column for each doctor"
+      },
+      {
+        "title": "The record opens beside it",
+        "text": "Pick a patient and their details open on the right. You never lose your place.",
+        "image": "medco-patients",
+        "alt": "MedCo patient list with one record open beside it"
+      }
+    ],
+    "note": "Names and numbers on these screens are samples.",
+    "priceLine": "app",
+    "seoTitle": "MedCo: clinic dashboard, by Riyan"
+  }
+]

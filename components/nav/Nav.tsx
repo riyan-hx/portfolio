@@ -15,6 +15,8 @@ import s from './Nav.module.css'
 export function Nav() {
   const path = usePathname()
   const current = pages.find((p) => path.startsWith(p.href))?.key
+  // On a project page Work looks selected but still leads to the Work page.
+  const mark = (p: { key: PageKey; href: string }) => (p.key !== current ? undefined : path === p.href ? 'page' as const : true)
   const canHover = useHover()
 
   // Desktop peek
@@ -42,7 +44,7 @@ export function Nav() {
     arm(true)
     setOver(key)
     clearTimeout(timer.current)
-    timer.current = setTimeout(() => setPeek(key === current ? null : key), peek ? 0 : 80)
+    timer.current = setTimeout(() => setPeek(pages.some((p) => p.key === key && p.href === path) ? null : key), peek ? 0 : 80)
   }
   const leave = () => {
     clearTimeout(timer.current)
@@ -92,7 +94,7 @@ export function Nav() {
             <li aria-hidden="true" className={s.highlight} style={box ? { transform: `translateX(${box.x}px)`, width: box.w, opacity: 1 } : undefined} />
             {pages.map((p) => (
               <li key={p.key}>
-                <PageLink href={p.href} data-key={p.key} aria-current={p.key === current ? 'page' : undefined} onPointerEnter={() => enter(p.key)}>{p.label}</PageLink>
+                <PageLink href={p.href} data-key={p.key} aria-current={mark(p)} onPointerEnter={() => enter(p.key)}>{p.label}</PageLink>
               </li>
             ))}
           </ul>
@@ -127,7 +129,7 @@ export function Nav() {
               const c = peeks[p.key].menu
               return (
                 <li key={p.key}>
-                  <PageLink href={p.href} data-trap aria-current={p.key === current ? 'page' : undefined} onClick={() => close()}>
+                  <PageLink href={p.href} data-trap aria-current={mark(p)} onClick={() => close()}>
                     <span className={s.tile}>
                       {c.img && open ? <Img name={c.img} sizes="180px" /> : c.price ? <><span>{c.title}</span><b>{c.price}</b></> : null}
                     </span>

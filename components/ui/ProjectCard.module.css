@@ -19,8 +19,6 @@
 .sleeve > span > span { display: block; margin-top: 4px; font-size: 16px; line-height: 24px; color: #474f64; }
 .sleeve i { flex: none; width: 48px; height: 48px; border-radius: 50%; display: grid; place-items: center; background: var(--ink); color: #fff; transition: background-color 450ms var(--ease-smooth), color 450ms var(--ease-smooth); }
 
-@media (max-width: 1079px) { .sleeve .plain { display: none; } }
-
 @media (hover: hover) and (pointer: fine) {
   .card:hover .left { transform: translate(calc(-31 * var(--c)), calc(-11 * var(--c))) rotate(-13deg); }
   .card:hover .right { transform: translate(calc(29 * var(--c)), calc(-11 * var(--c))) rotate(13deg); }

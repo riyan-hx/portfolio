@@ -1,8 +1,11 @@
 import { describe, expect, it } from 'vitest'
+import { messages } from '@/content/messages'
 import { rounds, whenWrong } from '@/content/game'
 import { businesses, plans } from '@/content/planner'
 import { brandingPrices } from '@/content/branding'
-import { filters, projectCount, projects } from '@/content/projects'
+import { filters } from '@/content/filters'
+import images from '@/lib/images.json'
+import { nextProjects, projectCount, projects } from '@/content/projects'
 import { game, start as gameStart, type Game } from '@/lib/game'
 import { start as planStart, view, withArticle } from '@/lib/planner'
 import { quoteMessage, rows, start, toggle, totalText, type Quote } from '@/lib/price'
@@ -104,8 +107,16 @@ describe('whatsapp', () => {
 })
 
 describe('content', () => {
-  it('counts 12 projects', () => expect(projectCount).toBe(12))
+  it('counts 14 projects', () => expect(projectCount).toBe(14))
   it('counts the filters', () =>
-    expect(filters.map((f) => projects.filter((p) => f.key === 'all' || p.kind === f.key).length)).toEqual([6, 2, 1, 2, 1]))
+    expect(filters.map((f) => projects.filter((p) => f.key === 'all' || p.kind === f.key).length)).toEqual([8, 3, 1, 2, 2]))
+  it('has every project picture', () => {
+    const names = projects.flatMap((p) => [p.left, p.main, p.right, ...p.details.map((d) => d.image), ...(p.wide?.items ?? []).map((w) => w.image)])
+    expect(names.filter((n) => !(n in images))).toEqual([])
+  })
+  it('starts again at the first project after the last', () =>
+    expect(nextProjects(projects[7]).map((p) => p.slug)).toEqual(['popees', 'aviera']))
+  it('leaves the WhatsApp message open to finish', () =>
+    expect(wa(messages.project('Popees'))).toContain('it%20for%20'))
   it('has the four branding prices', () => expect(brandingPrices.map((p) => p.price)).toEqual(['₹12,000', '₹8,000', '₹8,000', '₹1,500']))
 })

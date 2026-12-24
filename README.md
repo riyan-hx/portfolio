@@ -14,5 +14,6 @@ npm run build    # writes the site to out/
 - `content/prices.ts` holds every price.
 - `content/messages.ts` holds every WhatsApp message.
 - `content/site.ts` holds the links, domain and page titles. Fill in `instagram` and the footer link appears.
-- `content/home.ts`, `projects.ts`, `story.ts`, `faq.ts` hold the words and brands.
+- `content/projects.json` holds every project page: words, pictures, order, and which four show on Home. Set `published` to `false` to hide a project everywhere (page, cards, filters, count and sitemap).
+- `content/home.ts`, `websites.ts`, `story.ts`, `faq.ts` hold the other words and brands.
 - New pictures: run `npm run images` with the originals in `../portfolio-handoff`.

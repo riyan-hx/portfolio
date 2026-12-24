@@ -9,7 +9,7 @@ export function Work() {
     <section id="work" className={`wrap ${s.section}`} data-section="work">
       <SectionHead title="Work that explains itself" />
       <div className={s.grid}>
-        {projects.filter((p) => p.homeHref).map((p) => <ProjectCard key={p.id} p={p} href={p.homeHref} />)}
+        {projects.filter((p) => p.home).map((p) => <ProjectCard key={p.slug} p={p} />)}
       </div>
       <Button href="/work" look="secondary" className={s.all}>See all {projectCount} projects</Button>
     </section>

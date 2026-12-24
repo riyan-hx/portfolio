@@ -28,7 +28,7 @@
 .links { width: var(--wrap); margin: 120px auto 0; display: flex; justify-content: space-between; font: 500 16px/24px var(--font-text); }
 .links ul { display: flex; gap: 4px 28px; }
 .links a, .links span { display: inline-block; padding-block: 10px; }
-.links span { color: var(--cobalt); }
+.links span, .links a[aria-current] { color: var(--cobalt); }
 @media (min-width: 1080px) { .links ul:last-child a { color: var(--muted-2); } }
 .links a { transition: color 200ms var(--ease-out); }
 @media (hover: hover) and (pointer: fine) { .links a:hover { color: var(--cobalt); } }

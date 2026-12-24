@@ -1,40 +1,62 @@
+import list from './projects.json'
+import { inr, price } from './prices'
+import { websites } from './websites'
+
 export type Kind = 'websites' | 'apps' | 'branding' | 'dashboards'
 
-export type Project = {
-  id: string; title: string; subtitle: string; kind: Kind
-  left: string; main: string; right: string; alt: string
-  /** Where the card goes on the Work page. Without one it is not a link. */
-  href?: string
-  /** Where it goes from Home, for the four shown there. */
-  homeHref?: string
-  /** All three pictures come from the same file, cropped differently. */
-  crops?: boolean
+type Picture = { image: string; alt: string }
+type Detail = Picture & {
+  title: string; text: string
+  /** Without a colour the picture fills the frame. With one it sits inside a panel, at this width or height. */
+  background?: string; width?: string; height?: string; top?: string
+}
+export type Wide = {
+  type: 'scroll-window' | 'wide-picture' | 'three-phones' | 'picture-grid' | 'page-strip' | 'picture-in-panel'
+  title: string; handwritten?: string
+  items: (Picture & { title?: string; text?: string })[]
 }
 
-export const projects: Project[] = [
-  { id: 'popees', title: 'Popees', subtitle: 'Website for a brand owner', kind: 'websites', left: 'popees-left', main: 'mockup-popees', right: 'popees-right', alt: 'Popees website on a laptop', homeHref: '/work' },
-  { id: 'wildora', title: 'Wildora', subtitle: 'Website for an adventure park', kind: 'websites', left: 'app-screen-1', main: 'mockup-wildora', right: 'app-screen-2', alt: 'Wildora adventure park website', homeHref: '/work' },
-  { id: 'trail', title: 'Trail booking', subtitle: 'App for sunrise walks', kind: 'apps', left: 'app-screen-2', main: 'mockup-trail-booking', right: 'app-screen-1', alt: 'Trail booking app on a phone', homeHref: '/work' },
-  { id: 'future-calicut', title: 'Future Calicut', subtitle: 'Logo and event branding', kind: 'branding', left: 'future-calicut-event-pass', main: 'future-calicut-stage', right: 'card-future-calicut', alt: 'Future Calicut logo on an event stage', href: '/branding', homeHref: '/branding' },
-  { id: 'planex', title: 'PlaneX', subtitle: '19-page company brochure', kind: 'branding', left: 'planex-page-front', main: 'planex-brochure-mockup', right: 'planex-page-inside', alt: 'PlaneX brochure, open and closed', href: '/branding' },
-  { id: 'medco', title: 'MedCo', subtitle: 'Clinic dashboard', kind: 'dashboards', left: 'mockup-medco', main: 'mockup-medco', right: 'mockup-medco', alt: 'MedCo clinic dashboard', crops: true },
-]
+export type Project = {
+  slug: string
+  /** Set to false to hide a project everywhere. Counts follow. */
+  published: boolean
+  /** Shown on Home too. */
+  home?: boolean
+  title: string; subtitle: string; kind: Kind
+  left: string; main: string; right: string
+  /** All three card pictures come from the same file, cropped differently. */
+  crops?: boolean
+  headline: string[]; intro: string
+  /** Describes the main picture. */
+  alt: string
+  facts: Record<string, string>
+  idea: { title: string[]; text: string }
+  fiveSeconds: { time: string; title: string; text: string }[]
+  wide?: Wide; details: Detail[]; note?: string
+  priceLine: keyof typeof priceLines
+  seoTitle: string
+}
 
-export const filters: { key: 'all' | Kind; label: string }[] = [
-  { key: 'all', label: 'All' },
-  { key: 'websites', label: 'Websites' },
-  { key: 'apps', label: 'Apps' },
-  { key: 'branding', label: 'Branding' },
-  { key: 'dashboards', label: 'Dashboards' },
-]
+export const priceLines = {
+  website: `Websites start at ${inr(price.landing)}, designed and built.`,
+  app: `App and dashboard design is ${inr(price.app)}, ready for your developer.`,
+  logo: `A logo with a starter brand kit is ${inr(price.logo)}.`,
+  brochure: `Brochures start at ${inr(price.brochure)}, for up to 8 pages.`,
+}
 
-export const websites = [
-  { title: 'IPS Industrial', text: 'Website for industrial equipment', img: 'site-ips-industrial-full', seconds: 4.15 },
-  { title: 'Gritway', text: 'Website for a group of companies', img: 'site-gritway-full', seconds: 2.8 },
-  { title: 'Educkshetra', text: 'Redesign for an IT training institute', img: 'site-educkshetra-full', seconds: 4.15 },
-  { title: 'Drone services', text: 'Website design for a drone company', img: 'site-drone-services-full', seconds: 4.15 },
-  { title: 'Luzid', text: 'Website for a design agency', img: 'site-luzid-full', seconds: 4 },
-  { title: 'Lumid AI', text: 'Website for my own product', img: 'site-lumid-ai-full', seconds: 4.15 },
-]
+// All the words and pictures of the projects are in projects.json.
+export const projects = (list as unknown as Project[]).filter((p) => p.published)
+
+/** The parts a card needs, so the browser does not download every word of every project. */
+export type CardProject = Pick<Project, 'slug' | 'title' | 'subtitle' | 'kind' | 'left' | 'main' | 'right' | 'crops'>
+export const cards: CardProject[] = projects.map(({ slug, title, subtitle, kind, left, main, right, crops }) => ({ slug, title, subtitle, kind, left, main, right, crops }))
+
+export const projectHref = (p: Project) => `/work/${p.slug}`
+
+/** The two projects after this one. After the last, it starts again at the first. */
+export const nextProjects = (p: Project) => {
+  const at = projects.indexOf(p)
+  return [1, 2].map((n) => projects[(at + n) % projects.length]).filter((x, i, all) => x !== p && all.indexOf(x) === i)
+}
 
 export const projectCount = projects.length + websites.length

@@ -1,6 +1,6 @@
 'use client'
 import { useEffect, useRef, useState, type PointerEvent } from 'react'
-import { websites } from '@/content/projects'
+import { websites } from '@/content/websites'
 import { services } from '@/content/home'
 import { Img } from '@/components/ui/Img'
 import { Loop } from '@/components/ui/Loop'

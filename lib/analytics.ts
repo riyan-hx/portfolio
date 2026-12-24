@@ -2,6 +2,7 @@
 // added to the page and defines window.track. Never pass typed text here.
 type Events = {
   whatsapp_click: { place: string; page: string }
+  project_open: { project: string }
   test_site_submit: { page: string }
   game_start: Record<string, never>
   game_finish: { score: number }
