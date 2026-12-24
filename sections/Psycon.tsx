@@ -31,10 +31,10 @@ function Reel() {
   useEffect(() => { if (on && !calm) setSeen((x) => Math.max(x, Math.min(COUNT, n + 3))) }, [n, on, calm])
 
   return (
-    <a ref={ref} href={links.reel} target="_blank" rel="noopener noreferrer" className={s.reel}>
+    <a ref={ref} href={links.reel} target="_blank" rel="noopener noreferrer" className={s.reel} data-cursor="press play">
       {Array.from({ length: Math.max(seen, 1) }, (_, i) => (
         <span key={i} className={s.frame} data-on={i === n ? '' : undefined}>
-          <Img name={`psycon-reel-${i + 1}`} sizes="(max-width: 639px) 100vw, 300px" priority={i > 0} />
+          <Img name={`psycon-reel-${i + 1}`} sizes="(max-width: 639px) 100vw, 343px" priority={i > 0} />
         </span>
       ))}
       <span className={s.bars} aria-hidden="true">{Array.from({ length: COUNT }, (_, i) => <i key={i} data-on={i <= n ? '' : undefined} />)}</span>
@@ -50,7 +50,7 @@ export function Psycon() {
       <div className={s.grid}>
         <Reel />
         <figure className={s.photo}>
-          <Img name="psycon-group-photo" alt="The Lumid team and guests at PSYCON 2026" sizes="(max-width: 639px) 100vw, 804px" />
+          <Img name="psycon-group-photo" alt="The Lumid team and guests at PSYCON 2026" sizes="(max-width: 639px) 100vw, 919px" />
           <figcaption>{c.photoLabel}</figcaption>
         </figure>
         <div className={s.panel}>
@@ -58,7 +58,7 @@ export function Psycon() {
           <Button message={messages.event} place="psycon" className={s.button}>{c.button}</Button>
           <ul>
             {c.pieces.map((p) => (
-              <li key={p.img}><Img name={p.img} sizes="(max-width: 639px) 45vw, 136px" alt={`PSYCON ${p.label}`} /><span>{p.label}</span></li>
+              <li key={p.img}><Img name={p.img} sizes="(max-width: 639px) 45vw, 156px" alt={`PSYCON ${p.label}`} /><span>{p.label}</span></li>
             ))}
           </ul>
         </div>

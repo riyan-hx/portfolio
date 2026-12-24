@@ -7,6 +7,7 @@ import { Loop } from '@/components/ui/Loop'
 import { Next } from '@/components/ui/Icons'
 import { Note } from '@/components/ui/Note'
 import { SectionHead } from '@/components/ui/SectionHead'
+import { Swipe } from '@/components/ui/Swipe'
 import s from './Websites.module.css'
 
 export function Websites() {
@@ -46,18 +47,18 @@ export function Websites() {
           </div>
         </SectionHead>
       </div>
-      <ul ref={row} className={s.row} tabIndex={0} aria-label="More websites">
+      <Swipe rowRef={row} className={s.row} label="More websites" cursor="pull me along" wheel>
         {websites.map((w) => (
           <li key={w.title} onPointerEnter={(e) => scroll(e, true)} onPointerLeave={(e) => scroll(e, false)}>
             <div className={s.window}>
               <span className={s.bar}><i /><i /><i /></span>
-              <div style={{ '--time': `${w.seconds}s` } as React.CSSProperties}><Img name={w.img} alt={`${w.title} home page`} sizes="(max-width: 639px) 280px, 357px" /></div>
+              <div style={{ '--time': `${w.seconds}s` } as React.CSSProperties}><Img name={w.img} alt={`${w.title} home page`} sizes="(max-width: 639px) 280px, 408px" /></div>
             </div>
             <h3>{w.title}</h3>
             <p>{w.text}</p>
           </li>
         ))}
-      </ul>
+      </Swipe>
       <Loop seconds={26} className={s.strip} label="What I design">
         {services.map((x) => <li key={x}>{x}</li>)}
       </Loop>

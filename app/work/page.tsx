@@ -11,8 +11,8 @@ export default function Work() {
   return (
     <>
       <WorkFilter projects={cards} />
-      <div className="room" style={{ '--room': '113px' } as React.CSSProperties}><Websites /></div>
-      <div className="room" style={{ '--room': '66px' } as React.CSSProperties}><Products /></div>
+      <Websites />
+      <Products />
       <TestPanel kind="work" />
     </>
   )

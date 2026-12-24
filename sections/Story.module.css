@@ -1,14 +1,14 @@
 .section {
   --closed: calc(192 * var(--u)); --open: calc(496 * var(--u)); --h: 440px;
-  --tall: 344px; --short: 240px; --img: calc(516 * var(--u)); --gap: calc(16 * var(--u));
-  padding-top: 76px; padding-bottom: 28px;
+  --tall: 344px; --short: 240px; --img: calc(516 * var(--u)); --row: calc(16 * var(--u));
+  padding-top: var(--gap);
 }
-.row { display: flex; gap: var(--gap); }
+.row { display: flex; gap: var(--row); }
 .card {
-  position: relative; flex: none; width: var(--closed); height: var(--h); border-radius: 26px; background: #fff; overflow: hidden; box-shadow: var(--sh-year); cursor: pointer;
+  position: relative; flex: none; width: var(--closed); height: var(--h); border-radius: 26px; background: #fff; overflow: hidden; box-shadow: var(--sh-year); cursor: var(--cursor-link);
   transition: width 450ms var(--ease-out), height 450ms var(--ease-out), box-shadow 450ms var(--ease-out);
 }
-.card[data-open] { width: var(--open); box-shadow: var(--sh-year-open); cursor: default; }
+.card[data-open] { width: var(--open); box-shadow: var(--sh-year-open); cursor: var(--cursor); }
 .photo { position: absolute; left: 10px; right: 10px; top: 10px; height: var(--tall); border-radius: 18px; overflow: hidden; transition: height 450ms var(--ease-out); }
 .card[data-open] .photo { height: var(--short); }
 /* The picture keeps one size and slides, so it never stretches while the card grows. */
@@ -30,7 +30,7 @@
 .means { width: fit-content; margin-top: 10px; padding: 6px 12px; border-radius: 16px; background: var(--cobalt-light); color: var(--cobalt); font: 500 15px/21px var(--font-head); letter-spacing: -.02em; }
 
 @media (max-width: 1079px) {
-  .section { --closed: calc(128 * var(--u)); --open: calc(340 * var(--u)); --gap: calc(10 * var(--u)); --img: calc(400 * var(--u)); --tall: 360px; --short: 230px; padding-top: 60px; padding-bottom: 40px; }
+  .section { --closed: calc(128 * var(--u)); --open: calc(340 * var(--u)); --row: calc(10 * var(--u)); --img: calc(400 * var(--u)); --tall: 360px; --short: 230px; padding-top: 60px; padding-bottom: 40px; }
   .section > div:first-child { margin-bottom: 20px; }
   .photo { left: 8px; right: 8px; top: 8px; }
   .photo img { transform: translateX(calc(var(--shift) * -.8 * var(--u))); }

@@ -27,7 +27,7 @@ export function Planex() {
         <SectionHead title="A 19-page brochure for PlaneX" text="A structural engineering firm in Calicut. Tap a page to open it." className={s.head} />
         <div className={s.viewer}>
           <div id="planex-page" role="tabpanel" aria-label={page.label} className={s.big} data-portrait={page.portrait ? '' : undefined}>
-            <CrossFade name={page.img} warm={warm} alt={page.alt} ms={300} sizes="(max-width: 1079px) 100vw, 840px" className={s.fade} />
+            <CrossFade name={page.img} warm={warm} alt={page.alt} ms={300} sizes="(max-width: 1079px) 100vw, 960px" className={s.fade} />
           </div>
           <div ref={tabs} role="tablist" aria-label="Brochure pages" className={s.tabs} onKeyDown={keys}>
             {pages.map((p, i) => (

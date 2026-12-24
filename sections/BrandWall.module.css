@@ -1,4 +1,4 @@
-.section { padding-top: 154px; padding-bottom: 38px; }
+.section { padding-top: 154px; padding-bottom: var(--gap); }
 .section .head { margin-bottom: 40px; }
 .wall { --g: calc(16 * var(--u)); display: flex; flex-wrap: wrap; gap: var(--g); }
 .wall > div { height: calc(440 * var(--u)); border-radius: 26px; overflow: hidden; isolation: isolate; }

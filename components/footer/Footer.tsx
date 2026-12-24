@@ -62,7 +62,7 @@ export function Footer() {
           </div>
           <div className={s.picture} inert={!over}>
             <div>
-              <Img name="brand-flags" sizes="(max-width: 719px) 90vw, 960px" alt="Future Calicut flags along a path lined with palm trees" />
+              <Img name="brand-flags" sizes="(max-width: 719px) 90vw, 1100px" alt="Future Calicut flags along a path lined with palm trees" />
               <p>Hello from Kozhikode</p>
               <button ref={back} className={look('secondary')} onClick={() => turn(false)}>Read the message</button>
             </div>

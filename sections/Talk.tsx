@@ -16,9 +16,9 @@ export function Talk() {
   )
 }
 
-export function Questions({ top }: { top?: boolean }) {
+export function Questions() {
   return (
-    <section className={`wrap ${s.questions} ${top ? s.top : ''}`} data-section="questions">
+    <section className={`wrap ${s.questions}`} data-section="questions">
       <h2>Common <br className="only-desktop" />questions</h2>
       <Faq />
     </section>

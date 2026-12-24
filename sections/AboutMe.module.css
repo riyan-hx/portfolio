@@ -1,4 +1,4 @@
-.section { display: flex; justify-content: space-between; padding-top: 140px; padding-bottom: 60px; }
+.section { display: flex; justify-content: space-between; padding-top: 140px; }
 .words { width: calc(550 * var(--u)); padding-top: 75px; }
 .lead { max-width: 540px; margin-top: 19px; font: 500 calc(26 * var(--t))/34px var(--font-head); letter-spacing: -.02em; }
 .body { max-width: 510px; margin-top: 23px; font-size: 18px; line-height: 28px; color: var(--muted); }

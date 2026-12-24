@@ -13,7 +13,7 @@ export default function Prices() {
       <PriceTool />
       <Compare />
       <Week />
-      <Questions top />
+      <Questions />
       <TestPanel />
     </>
   )

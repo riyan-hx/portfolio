@@ -1,4 +1,4 @@
-.section { --s: var(--u); padding-top: 76px; padding-bottom: 28px; }
+.section { --s: var(--u); padding-top: var(--gap); }
 .panel {
   position: relative; border-radius: 36px; background: #fff; box-shadow: var(--sh-panel); padding: calc(12 * var(--u));
   display: grid; grid-template: auto 1fr / 1fr calc(608 * var(--u)); min-height: calc(624 * var(--u));
@@ -8,20 +8,20 @@
 .sentence span { display: flex; flex-wrap: wrap; align-items: center; gap: 0 10px; min-height: 50px; }
 .sentence b { font-weight: 500; padding: 7px 12px; border-radius: 14px; background: var(--cobalt-light); color: var(--cobalt); overflow-wrap: anywhere; animation: fade 450ms var(--ease-out); }
 @keyframes fade { from { opacity: 0; } }
-.panel h3 { font: 400 14px/20px var(--font-text); letter-spacing: 0; color: var(--muted); }
+.panel h3 { font: 400 max(14px, calc(14 * var(--t)))/1.43 var(--font-text); letter-spacing: 0; color: var(--muted); }
 .pick h3 { margin-top: 20px; }
 .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
-.chips button { min-height: 40px; padding: 0 16px; border-radius: 999px; background: var(--tile); font: 500 15px/20px var(--font-head); letter-spacing: -.02em; transition: background-color 200ms var(--ease-out), color 200ms var(--ease-out), transform 100ms var(--ease-out); }
+.chips button { min-height: max(40px, calc(40 * var(--t))); padding: 0 max(16px, calc(16 * var(--t))); border-radius: 999px; background: var(--tile); font: 500 max(15px, calc(15 * var(--t)))/1.33 var(--font-head); letter-spacing: -.02em; transition: background-color 200ms var(--ease-out), color 200ms var(--ease-out), transform 100ms var(--ease-out); }
 .chips button:active { transform: scale(.98); }
 .chips button[aria-pressed='true'] { background: var(--cobalt); color: #fff; }
-.chips input { flex: 1 1 220px; min-width: 0; height: 40px; padding: 0 16px; border-radius: 999px; border: 1.5px solid #b9c8f5; background: #fff; font-size: 15px; }
+.chips input { flex: 1 1 220px; min-width: 0; height: max(40px, calc(40 * var(--t))); padding: 0 16px; border-radius: 999px; border: 1.5px solid #b9c8f5; background: #fff; font-size: max(15px, calc(15 * var(--t))); }
 .chips input::placeholder { color: var(--muted-2); opacity: 1; }
 .chips input[data-on] { border-color: var(--cobalt); }
 @media (hover: hover) and (pointer: fine) { .chips button[aria-pressed='false']:hover { background: var(--cobalt-light); } }
 
 .plan { grid-column: 1; padding: 24px calc(20 * var(--u)) 20px calc(28 * var(--u)); }
-.plan p { margin-top: 2px; font-size: 15px; line-height: 26px; color: var(--muted); }
-.plan strong { font: 500 17px/26px var(--font-head); letter-spacing: -.01em; color: var(--ink); }
+.plan p { margin-top: 2px; font-size: max(15px, calc(15 * var(--t))); line-height: 26px; color: var(--muted); }
+.plan strong { font: 500 max(17px, calc(17 * var(--t)))/1.53 var(--font-head); letter-spacing: -.01em; color: var(--ink); }
 .panel .send { margin-top: 18px; min-height: 54px; min-width: 300px; }
 
 .scene { position: relative; grid-area: 1 / 2 / 3 / 3; min-height: calc(600 * var(--s)); border-radius: 26px; overflow: hidden; isolation: isolate; background: var(--card); }
@@ -49,6 +49,8 @@
 .alert b { display: block; font: 500 calc(16 * var(--s)) / calc(22 * var(--s)) var(--font-text); color: var(--ink); }
 .hint { position: absolute; z-index: 4; left: calc(36 * var(--s)); top: calc(480 * var(--s)); padding: 6px 14px 9px; border-radius: 16px; background: #fff; box-shadow: var(--sh-hint); font: 400 24px/28px var(--font-hand); color: var(--cobalt); white-space: nowrap; rotate: -3deg; pointer-events: none; animation: fade 450ms var(--ease-out); }
 
+/* A bigger panel has room to spare, so share it above and below. */
+@media (min-width: 1600px) { .pick { padding-top: 48px; } }
 @media (max-width: 1079px) {
   .section { --s: calc(.99 * var(--u)); padding-top: 60px; padding-bottom: 40px; }
   .section > div:first-child { margin-bottom: 20px; }

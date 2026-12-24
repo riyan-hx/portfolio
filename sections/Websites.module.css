@@ -1,11 +1,11 @@
-.section { padding-top: 0; padding-bottom: 48px; }
-.section .head { align-items: center; margin-bottom: 40px; }
+.section { padding-top: var(--gap); }
+.section .head { align-items: center; margin-bottom: 48px; }
 .controls { display: flex; align-items: center; gap: 12px; }
 .controls > span { margin-right: 12px; }
 .controls button { width: 48px; height: 48px; border-radius: 50%; display: grid; place-items: center; background: #fff; box-shadow: var(--sh-round); transition: opacity 200ms var(--ease-out), color 200ms var(--ease-out), background-color 200ms var(--ease-out), transform 100ms var(--ease-out); }
 .controls button:first-of-type svg { transform: scaleX(-1); }
 .controls button:active { transform: scale(.96); }
-.controls button:disabled { opacity: .4; cursor: default; }
+.controls button:disabled { opacity: .4; cursor: var(--cursor); }
 @media (hover: hover) and (pointer: fine) { .controls button:enabled:hover { background: var(--cobalt); color: #fff; } }
 
 .row {
@@ -14,6 +14,8 @@
   padding-inline: var(--e); scroll-padding-inline: var(--e);
 }
 .row::-webkit-scrollbar { display: none; }
+@media (hover: hover) and (pointer: fine) { .row { cursor: var(--cursor-drag); } }
+.row[data-drag] { cursor: var(--cursor-dragging); user-select: none; }
 .row li { flex: none; width: calc(357 * var(--u)); scroll-snap-align: start; }
 .window { height: calc(420 * var(--u)); border-radius: 20px; border: 1px solid #dfe5f3; background: #eff2fa; overflow: hidden; display: flex; flex-direction: column; isolation: isolate; }
 .bar { flex: none; height: 28px; display: flex; align-items: center; gap: 6px; padding-left: 14px; }
@@ -23,7 +25,7 @@
 .row h3 { margin-top: 18px; font-size: 20px; line-height: 25px; }
 .row p { margin-top: 2px; font-size: 16px; line-height: 24px; color: var(--muted); }
 
-.strip { margin-top: 72px; border-block: 1px solid #e6ebf6; }
+.strip { margin-top: 80px; border-block: 1px solid #e6ebf6; }
 .strip li { height: 88px; display: flex; align-items: center; font: 500 26px/1 var(--font-head); letter-spacing: -.02em; white-space: nowrap; }
 .strip li::after { content: ''; width: 8px; height: 8px; margin-inline: 34px; border-radius: 2px; background: #f39a6f; }
 

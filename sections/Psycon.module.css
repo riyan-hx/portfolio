@@ -1,4 +1,4 @@
-.section { padding-top: 76px; padding-bottom: 24px; }
+.section { padding-top: var(--gap); }
 .grid { display: grid; grid-template: calc(320 * var(--u)) calc(196 * var(--u)) / calc(300 * var(--u)) 1fr; gap: calc(16 * var(--u)); }
 .reel { position: relative; grid-row: span 2; border-radius: 26px; overflow: hidden; isolation: isolate; background: var(--ink); color: #fff; }
 .frame { position: absolute; inset: 0; opacity: 0; transition: opacity 200ms var(--ease-out); }

@@ -12,9 +12,9 @@ export default function About() {
   return (
     <>
       <AboutMe />
-      <div className="room" style={{ '--room': '76px' } as React.CSSProperties}><Story /></div>
-      <div className="room" style={{ '--room': '43px' } as React.CSSProperties}><Psycon /></div>
-      <div className="room" style={{ '--room': '110px' } as React.CSSProperties}><Recognition /></div>
+      <Story />
+      <Psycon />
+      <Recognition />
       <Ideas />
       <TestPanel />
     </>

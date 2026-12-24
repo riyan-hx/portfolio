@@ -19,7 +19,7 @@ export function AboutMe() {
         </div>
       </div>
       <div className={s.photo}>
-        <Img name="riyan-at-psycon" alt="Riyan at PSYCON 2026" sizes="(max-width: 639px) 100vw, 456px" priority />
+        <Img name="riyan-at-psycon" alt="Riyan at PSYCON 2026" sizes="(max-width: 639px) 100vw, 522px" priority />
         <Note tilt={-3} className={s.note}>me, at our event PSYCON</Note>
       </div>
     </section>

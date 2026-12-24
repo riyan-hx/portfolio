@@ -15,7 +15,7 @@ export function Board() {
           <li key={p.img} data-wide={p.iw > 300 ? '' : undefined}
             style={{ '--x': p.x + (p.w - p.iw - 16) / 2, '--y': p.y + (p.h - p.ih - 16) / 2, '--w': p.iw + 16, '--h': p.ih + 16, '--tilt': `${p.tilt}deg`, '--tape': `${p.tape - p.tilt}deg`, order: p.swipe } as React.CSSProperties}>
             <figure>
-              <Img name={p.img} alt={p.alt ?? p.label} sizes="(max-width: 1079px) 380px, 456px" />
+              <Img name={p.img} alt={p.alt ?? p.label} sizes="(max-width: 1079px) 380px, 522px" />
               {p.label && <figcaption>{p.label}</figcaption>}
             </figure>
           </li>

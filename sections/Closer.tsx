@@ -13,7 +13,7 @@ export function Closer() {
         {closer.cards.map((c) => (
           <PageLink key={c.href} href={c.href} className={s.card}>
             <span className={s.pic}>
-              {c.img ? <Img name={c.img} sizes="(max-width: 639px) 140px, 342px" /> : <span className={s.tile}><span>{c.tile}</span><b>{c.price}</b></span>}
+              {c.img ? <Img name={c.img} sizes="(max-width: 639px) 140px, 391px" /> : <span className={s.tile}><span>{c.tile}</span><b>{c.price}</b></span>}
             </span>
             <span className={s.text}><h3>{c.title}</h3><span>{c.text}</span></span>
             <i><Next size={20} /></i>

@@ -48,7 +48,7 @@ export function Planner() {
         </div>
 
         <div className={s.scene}>
-          <CrossFade name={v.b.scene} warm={hot?.scene} sizes="(max-width: 639px) 100vw, 608px" className={s.photo} />
+          <CrossFade name={v.b.scene} warm={hot?.scene} sizes="(max-width: 639px) 100vw, 695px" className={s.photo} />
           <div className={s.alerts} role="status">
             {p.tapped && v.alerts.map((a, i) => (
               <div key={a.title} className={s.alert} style={{ animationDelay: `${i * 90}ms` }}>
@@ -61,7 +61,7 @@ export function Planner() {
             <span className={s.camera} />
             <div key={v.b.key} className={s.screen}>
               <p className={s.name}>{v.b.name}<i /></p>
-              <div className={s.pic}><CrossFade name={v.b.phone} warm={hot?.phone} sizes="230px" /></div>
+              <div className={s.pic}><CrossFade name={v.b.phone} warm={hot?.phone} sizes="270px" /></div>
               <p className={s.headline}>{v.b.headline}</p>
               <p className={s.line}>{v.b.text}</p>
               <button className={s.tap} style={{ background: v.b.colour }} aria-pressed={p.tapped} onClick={() => set({ ...p, tapped: !p.tapped })}>{v.button}</button>

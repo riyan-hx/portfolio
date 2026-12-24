@@ -1,4 +1,4 @@
-.section { padding-block: 106px 104px; background: var(--planex-bg); }
+.section { padding-block: var(--gap); background: var(--planex-bg); }
 .section .head { margin-bottom: 44px; }
 .section .head p { margin-top: 12px; color: var(--planex-text); }
 .viewer { display: flex; justify-content: space-between; }

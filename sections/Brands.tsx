@@ -7,7 +7,7 @@ export function Brands() {
   return (
     <section className={s.brands} data-section="brands" aria-labelledby="brands">
       <p id="brands">Brands I’ve designed for</p>
-      <Loop seconds={45} className={s.ribbon} label="Brands I’ve designed for">
+      <Loop seconds={53} className={s.ribbon} label="Brands I’ve designed for">
         {brands.map((b) => (
           <li key={b.file} className={b.single ? s.single : undefined}>
             {b.svg ? (

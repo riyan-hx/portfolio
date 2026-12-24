@@ -1,5 +1,5 @@
-.section { --l: var(--u); position: relative; padding-top: calc(108 * var(--l)); padding-bottom: 98px; }
-.hint { position: absolute; left: 0; top: 17px; display: flex; gap: 14px; }
+.section { --l: var(--u); position: relative; padding-top: 168px; padding-bottom: 104px; }
+.hint { position: absolute; left: 0; top: 66px; display: flex; gap: 14px; }
 .hint img { margin-top: 1px; }
 .list { display: flex; justify-content: space-between; padding-inline: calc(24 * var(--l)); }
 .laurel { position: relative; display: block; width: calc(232 * var(--l)); height: calc(170 * var(--l)); border-radius: 24px; }

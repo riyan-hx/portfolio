@@ -10,10 +10,10 @@ export const hero = {
 // w and h are the card's size in the desktop fan, x and y its place, from the card on the left.
 export const fan = [
   { img: 'card-luzid', name: 'Luzid', kind: 'Website', x: 160, y: 38, h: 264, swipe: 4 },
-  { img: 'card-trail-booking', name: 'Trail booking', kind: 'App', x: 386, y: 24, h: 292, swipe: 1 },
-  { img: 'card-future-calicut', name: 'Future Calicut', kind: 'Event branding', x: 612, y: 10, h: 320, swipe: 2 },
-  { img: 'card-gritway', name: 'Gritway', kind: 'Website', x: 838, y: 24, h: 292, swipe: 3 },
-  { img: 'card-ips-industrial', name: 'IPS Industrial', kind: 'Website', x: 1064, y: 38, h: 264, swipe: 5 },
+  { img: 'card-trail-booking', name: 'Trail booking', kind: 'App', x: 387.5, y: 24, h: 292, swipe: 1 },
+  { img: 'card-future-calicut', name: 'Future Calicut', kind: 'Event branding', x: 615, y: 10, h: 320, swipe: 2 },
+  { img: 'card-gritway', name: 'Gritway', kind: 'Website', x: 842.5, y: 24, h: 292, swipe: 3 },
+  { img: 'card-ips-industrial', name: 'IPS Industrial', kind: 'Website', x: 1070, y: 38, h: 264, swipe: 5 },
 ]
 
 // svg logos live in public/icons, the others in public/img.

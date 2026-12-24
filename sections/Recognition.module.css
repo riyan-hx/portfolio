@@ -1,4 +1,4 @@
-.section { padding-top: 98px; padding-bottom: 18px; display: grid; grid-template-columns: calc(347 * var(--u)) 1fr; }
+.section { padding-top: var(--gap); display: grid; grid-template-columns: calc(347 * var(--u)) 1fr; }
 .section h2 { max-width: 240px; margin-top: 32px; line-height: 43px; letter-spacing: -.035em; }
 .section ul { display: grid; grid-template-columns: repeat(3, 1fr); }
 .section li { text-align: center; }
@@ -6,7 +6,7 @@
 .section h3 { font: 500 18px/22px var(--font-text); letter-spacing: -.01em; max-width: 200px; margin-inline: auto; }
 .section p { margin-top: 4px; font-size: 16px; line-height: 24px; color: var(--muted); }
 
-.stripWrap { padding-top: 60px; padding-bottom: 44px; }
+.stripWrap { padding-top: 80px; }
 .strip { min-height: 115px; border-radius: 24px; background: var(--panel); padding: 20px 32px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
 .price { display: flex; align-items: center; gap: 20px; }
 .price strong { font: 500 34px/1 var(--font-head); letter-spacing: -.02em; color: var(--cobalt); }

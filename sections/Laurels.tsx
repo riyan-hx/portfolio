@@ -47,7 +47,7 @@ export function Laurels() {
                 onPointerDown={(e) => { pointer.current = e.pointerType }}
                 onClick={() => { if (pointer.current !== 'mouse') setOpen(open === i ? null : i); pointer.current = '' }}
               >
-                <span className={s.pics}>{l.pics.map((p) => <i key={p}><Img name={p} sizes={row ? '161px' : '120px'} /></i>)}</span>
+                <span className={s.pics}>{l.pics.map((p) => <i key={p}><Img name={p} sizes={row ? '184px' : '120px'} /></i>)}</span>
                 <Img name="laurel-gold-left" sizes="90px" className={s.left} />
                 <Img name="laurel-gold-right" sizes="90px" className={s.right} />
                 <Sparkle size={18} className={s.spark} />

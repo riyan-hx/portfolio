@@ -1,4 +1,4 @@
-.section { padding-top: 76px; padding-bottom: 28px; }
+.section { padding-top: var(--gap); }
 .panel { position: relative; height: calc(500 * var(--u)); border-radius: 36px; background: #fff; box-shadow: var(--sh-panel); }
 .stage { position: absolute; left: calc(12 * var(--u)); top: calc(12 * var(--u)); width: calc(700 * var(--u)); height: calc(476 * var(--u)); border-radius: 26px; overflow: hidden; background: var(--game-stage); isolation: isolate; }
 .site { position: absolute; inset: 0; visibility: hidden; }

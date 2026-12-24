@@ -2,9 +2,9 @@
 .track { display: flex; width: max-content; animation: loop linear infinite; }
 .track ul { display: flex; flex: none; }
 .loop:hover .track, .loop:focus-within .track, .loop:focus .track { animation-play-state: paused; }
-@keyframes loop { to { transform: translateX(-50%); } }
+@keyframes loop { to { transform: translateX(calc(-100% / var(--copies))); } }
 @media (prefers-reduced-motion: reduce) {
   .loop { overflow-x: auto; scrollbar-width: none; }
   .track { animation: none !important; }
-  .track ul:last-child { display: none; }
+  .track ul:not(:first-child) { display: none; }
 }

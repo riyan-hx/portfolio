@@ -56,20 +56,24 @@
   --ease-in-out: cubic-bezier(.42, 0, .58, 1);
 
   /* Layout. --u is one design pixel at the current width, so fixed-size
-     cards scale with the content. --t does the same for text, but never
-     lets it grow and only lets it shrink a little. */
-  --content: 1120px;
+     cards scale with the content. --t does the same for text, but does not
+     let it grow past 15% or shrink a little.
+     --gap is the space between two sections on a computer. */
+  --gap: 120px;
+  /* 1168 on a laptop, growing to 1280 on a large screen. */
+  --content: clamp(1168px, 66.667vw, 1280px);
   --margin: 40px;
   --wrap: min(var(--content), 100vw - 2 * var(--margin));
   --edge: calc((100vw - var(--wrap)) / 2);
   --u: calc(var(--wrap) / 1120);
-  --t: clamp(.9px, var(--u), 1px);
+  --t: clamp(.9px, var(--u), 1.15px);
 }
 
 @media (max-width: 1079px) {
   :root {
     --content: 1000px;
     --u: calc(var(--wrap) / 754);
+    --t: clamp(.9px, var(--u), 1px);
   }
 }
 

@@ -1,4 +1,4 @@
-.section { padding-top: 76px; padding-bottom: 32px; }
+.section { padding-top: var(--gap); }
 .grid { display: grid; grid-template-columns: calc(640 * var(--u)) 1fr; gap: calc(20 * var(--u)); }
 .card { position: relative; border-radius: 28px; overflow: hidden; isolation: isolate; height: calc(275 * var(--u)); color: var(--card-text); }
 .dashboard { grid-row: span 2; height: calc(570 * var(--u)); }

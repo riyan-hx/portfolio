@@ -1,14 +1,14 @@
-.hero { padding-top: 124px; min-height: 372px; text-align: center; }
+.hero { padding: 148px 0 56px; text-align: center; }
 .title { position: relative; width: fit-content; margin-inline: auto; }
-.title h1 { font: 500 53px/1.08 var(--font-notch); letter-spacing: -.03em; }
+.title h1 { font: 500 64px/72px var(--font-notch); letter-spacing: -.03em; }
 .title svg { position: absolute; animation: twinkle 900ms var(--ease-in-out) infinite alternate; }
-.title .one { width: 32px; height: 32px; right: -46px; top: 2px; }
-.title .two { width: 32px; height: 32px; right: -66px; top: 32px; animation-delay: .3s; }
-.title .three { width: 32px; height: 32px; left: -36px; top: 72px; animation-delay: .5s; }
+.title .one { width: 32px; height: 32px; right: -50px; top: 0; }
+.title .two { width: 32px; height: 32px; right: -76px; top: 36px; animation-delay: .3s; }
+.title .three { width: 32px; height: 32px; left: -36px; top: 92px; animation-delay: .5s; }
 @keyframes twinkle { from { transform: scale(1); opacity: 1; } to { transform: scale(.25); opacity: .25; } }
 
-.hero p { margin-top: 12px; font-size: 15px; line-height: 22px; letter-spacing: -.01em; color: var(--muted); }
-.actions { margin-top: 20px; display: flex; align-items: center; justify-content: center; gap: 24px; font: 500 14px/20px var(--font-text); }
+.hero p { margin-top: 16px; font-size: 17px; line-height: 26px; letter-spacing: -.01em; color: var(--muted); }
+.actions { margin-top: 32px; display: flex; align-items: center; justify-content: center; gap: 24px; font: 500 14px/20px var(--font-text); }
 .split { display: flex; gap: 3.4px; color: #fff; transition: transform 100ms var(--ease-out); }
 .split:active { transform: scale(.98); }
 .split span, .split i { height: 48px; border-radius: 999px; background: var(--cobalt); display: grid; place-items: center; }
@@ -33,7 +33,7 @@
   .fan { position: relative; width: var(--wrap); height: calc(340 * var(--u)); margin-inline: auto; }
   .fan li {
     position: absolute; left: calc(var(--x) * var(--u)); top: calc(var(--y) * var(--u));
-    width: calc(216 * var(--u)); height: calc(var(--h) * var(--u));
+    width: calc(210 * var(--u)); height: calc(var(--h) * var(--u));
     animation: spread 700ms var(--ease-back) 500ms backwards; transition: translate 220ms var(--ease-out);
   }
   .fan li:nth-child(3) { z-index: 3; }
@@ -48,9 +48,21 @@
   .fan li:hover span { opacity: 1 !important; }
 }
 
+/* Keeps the longest label inside its card on the narrowest computers. */
+@media (min-width: 1080px) and (max-width: 1239px) { .fan span { padding-inline: 10px; font-size: 12px; gap: 4px; } }
+
+/* Short laptop screens still show the cards without scrolling. */
+@media (min-width: 1080px) and (max-height: 799px) {
+  .hero { padding: 112px 0 36px; }
+  .title h1 { font-size: 56px; line-height: 62px; }
+  .title .three { top: 78px; }
+  .hero p { margin-top: 12px; }
+  .actions { margin-top: 22px; }
+}
+
 @media (max-width: 1079px) {
-  .hero { padding-top: 128px; min-height: 418px; }
-  .title h1 { font-size: 54px; }
+  .hero { padding: 128px 0 0; min-height: 418px; }
+  .title h1 { font-size: 54px; line-height: 1.08; }
   .title .two { display: none; }
   .title .one { right: -30px; top: -18px; }
   .title .three { left: -34px; top: 80px; width: 22px; height: 22px; }

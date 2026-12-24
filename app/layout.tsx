@@ -4,8 +4,10 @@ import { Gochi_Hand, Stack_Sans_Headline, Stack_Sans_Notch, Stack_Sans_Text } fr
 import { links, site } from '@/content/site'
 import { Nav } from '@/components/nav/Nav'
 import { Footer } from '@/components/footer/Footer'
+import { Cursor } from '@/components/ui/Cursor'
 import { PageWatcher } from '@/components/ui/PageLink'
 import '@/styles/tokens.css'
+import '@/styles/cursor.css'
 import '@/styles/globals.css'
 
 // latin-ext holds the rupee sign.
@@ -41,6 +43,7 @@ export default function Layout({ children }: { children: ReactNode }) {
         <PageWatcher />
         <main id="main" tabIndex={-1}>{children}</main>
         <Footer />
+        <Cursor />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(person) }} />
       </body>
     </html>

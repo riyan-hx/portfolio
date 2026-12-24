@@ -32,7 +32,7 @@ export function Hero() {
         <ul className={s.fan}>
           {fan.map((c, i) => (
             <li key={c.img} style={{ '--x': c.x - 160, '--y': c.y, '--h': c.h, '--from': 560 + i * 26 - c.x, order: c.swipe } as React.CSSProperties}>
-              <Img name={c.img} alt={`${c.name}, ${c.kind.toLowerCase()}`} sizes="(max-width: 1079px) 240px, 216px" priority={i > 0 && i < 4} />
+              <Img name={c.img} alt={`${c.name}, ${c.kind.toLowerCase()}`} sizes="(max-width: 1079px) 240px, 240px" priority={i > 0 && i < 4} />
               <span><b>{c.name}</b> {c.kind}</span>
             </li>
           ))}

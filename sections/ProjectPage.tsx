@@ -9,7 +9,7 @@ import { ProjectCard } from '@/components/ui/ProjectCard'
 import { Swipe } from '@/components/ui/Swipe'
 import s from './ProjectPage.module.css'
 
-const FULL = '(max-width: 639px) 92vw, (max-width: 1199px) 94vw, 1120px'
+const FULL = '(max-width: 639px) 92vw, (max-width: 1199px) 94vw, 1280px'
 
 const TwoLines = ({ lines }: { lines: string[] }) => <><span>{lines[0]}</span> <span className={s.second}>{lines[1]}</span></>
 
@@ -22,7 +22,7 @@ function WideBlock({ title, wide }: { title: string; wide: Wide }) {
           <div>
             <i className={s.bar} />
             <div className={s.scroll} tabIndex={0} role="region" aria-label={`${title} full page, scrollable`}>
-              <Img name={first.image} alt={first.alt} sizes="(max-width: 639px) 86vw, (max-width: 1079px) 84vw, 960px" />
+              <Img name={first.image} alt={first.alt} sizes="(max-width: 639px) 86vw, (max-width: 1079px) 84vw, 1100px" />
             </div>
           </div>
         </div>
@@ -32,7 +32,7 @@ function WideBlock({ title, wide }: { title: string; wide: Wide }) {
     case 'picture-in-panel':
       return <div className={s.inPanel}><Img name={first.image} alt={first.alt} sizes={FULL} /></div>
     case 'picture-grid':
-      return <div className={s.pictures}>{wide.items.map((w) => <span key={w.image}><Img name={w.image} alt={w.alt} sizes="(max-width: 639px) 92vw, 723px" /></span>)}</div>
+      return <div className={s.pictures}>{wide.items.map((w) => <span key={w.image}><Img name={w.image} alt={w.alt} sizes="(max-width: 639px) 92vw, 826px" /></span>)}</div>
     case 'three-phones':
       return (
         <Swipe label={wide.title} className={s.phones}>
@@ -104,7 +104,7 @@ export function ProjectPage({ p }: { p: Project }) {
                 className={`${s.frame} ${d.background ? s.panel : ''}`} data-bare={d.width === '100%' ? '' : undefined} data-cut={d.top ? '' : undefined}
                 style={{ background: d.background, '--w': d.width, '--h': d.height, '--top': d.top } as React.CSSProperties}
               >
-                <Img name={d.image} alt={d.alt} sizes="(max-width: 639px) 92vw, (max-width: 1079px) 58vw, 656px" />
+                <Img name={d.image} alt={d.alt} sizes="(max-width: 639px) 92vw, (max-width: 1079px) 58vw, 750px" />
               </div>
               <div className={s.words}><h3>{d.title}</h3><p>{d.text}</p></div>
             </div>

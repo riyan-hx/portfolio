@@ -68,12 +68,12 @@ export function Game() {
         <div ref={stage} className={s.stage}>
           {rounds.map((r, i) => (
             <div key={r.img} data-site className={s.site} data-on={i === g.round ? '' : undefined} aria-hidden={i !== g.round || curtain}>
-              {wanted && <Img name={r.img} alt={`Website ${i + 1} of 3`} sizes="(max-width: 1079px) 100vw, 700px" onLoad={() => setLoaded((l) => ({ ...l, [i]: true }))} priority />}
+              {wanted && <Img name={r.img} alt={`Website ${i + 1} of 3`} sizes="(max-width: 1079px) 100vw, 800px" onLoad={() => setLoaded((l) => ({ ...l, [i]: true }))} priority />}
             </div>
           ))}
           <div className={s.curtain} data-down={curtain ? '' : undefined} aria-hidden="true">
             {g.phase === 'end' ? (
-              <div className={s.tiles}>{[0, 1, 2].map((i) => <span key={i}><Img name={rounds[i].img} sizes="280px" /></span>)}</div>
+              <div className={s.tiles}>{[0, 1, 2].map((i) => <span key={i}><Img name={rounds[i].img} sizes="311px" /></span>)}</div>
             ) : g.phase === 'start' ? <span className={s.five}>5</span> : <span className={s.up}>Time’s up</span>}
           </div>
         </div>

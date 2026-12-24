@@ -21,7 +21,7 @@ export function Story() {
             onPointerEnter={() => { if (canHover) timer.current = setTimeout(() => setOpen(i), 100) }}
             onPointerLeave={() => clearTimeout(timer.current)}
           >
-            <div className={s.photo}><Img name={y.img} alt={y.alt} sizes="(max-width: 639px) 100vw, 516px" /></div>
+            <div className={s.photo}><Img name={y.img} alt={y.alt} sizes="(max-width: 639px) 100vw, 590px" /></div>
             <div className={s.meta}>
               <p>{y.year}</p>
               <h3><button aria-expanded={open === i} aria-controls={`story-${y.year}`} onClick={() => setOpen(i)} onFocus={() => setOpen(i)}>{y.title}</button></h3>
