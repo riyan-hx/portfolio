@@ -19,4 +19,4 @@
   .ribbon { --fade: 90px; }
   .ribbon li { width: 196px; }
 }
-@media (max-width: 639px) { .brands { padding-top: 32px; min-height: 150px; } }
+@media (max-width: 639px) { .brands { padding-top: 56px; min-height: 0; } }

@@ -13,7 +13,7 @@
 .tile input, .size input, .switch input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: var(--cursor-link); }
 .tile:has(:focus-visible), .size:has(:focus-visible), .switch label:has(:focus-visible) { outline: 2px solid var(--cobalt); outline-offset: 3px; }
 .tile svg { color: var(--cobalt); transition: color 200ms var(--ease-out); }
-.tile i { position: absolute; right: 16px; top: 16px; width: 24px; height: 24px; display: grid; place-items: center; border-radius: 50%; background: #fff; box-shadow: inset 0 0 0 1.5px #c3cbe0; }
+.tile i { position: absolute; right: 16px; top: 16px; width: 24px; height: 24px; display: grid; place-items: center; border-radius: 50%; background: #fff; box-shadow: inset 0 0 0 1.5px #d9cdbf; }
 .tile i svg { opacity: 0; transform: scale(.5); transition: opacity 200ms var(--ease-out), transform 200ms var(--ease-out); }
 .tile b { display: block; margin-top: 12px; font: 500 17px/22px var(--font-head); letter-spacing: -.01em; white-space: nowrap; }
 .tile span, .size span { display: block; font-size: 13.5px; line-height: 20px; color: var(--muted); transition: color 200ms var(--ease-out); }
@@ -84,8 +84,9 @@
   .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 16px; }
   .tile { padding: 16px 10px 10px 12px; }
   .tile i { right: 12px; }
-  .tile b { font-size: clamp(14.5px, 4.35vw, 17px); }
-  .tile span { font-size: clamp(11.5px, 3.45vw, 13.5px); white-space: nowrap; }
+  .tile b { font-size: clamp(14px, 3.95vw, 17px); }
+  .tile span { font-size: 13px; line-height: 18px; text-wrap: balance; }
+  .tile em { margin-top: 4px; }
   .big { grid-template-columns: minmax(0, 1fr); gap: 12px; }
   .switch { max-width: 100%; }
   .sizes { grid-template-columns: 1fr; gap: 8px; }

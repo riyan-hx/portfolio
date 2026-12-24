@@ -22,7 +22,7 @@ export const metadata: Metadata = {
   robots: process.env.NEXT_PUBLIC_BASE ? { index: false, follow: false } : undefined,
   icons: { icon: [{ url: '/favicon.ico', sizes: '48x48' }, { url: '/icon-192.png', sizes: '192x192', type: 'image/png' }], apple: '/apple-icon.png' },
 }
-export const viewport: Viewport = { themeColor: '#fbfcff', colorScheme: 'light' }
+export const viewport: Viewport = { themeColor: '#fffcf8', colorScheme: 'light' }
 
 const person = {
   '@context': 'https://schema.org',

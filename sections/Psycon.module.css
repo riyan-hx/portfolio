@@ -28,12 +28,12 @@
   .reel:hover .words { text-decoration: underline; }
   .reel:hover .words b { text-decoration: none; display: inline-block; }
   .panel li:hover { position: relative; z-index: 1; }
-  .panel li:hover img { transform: translateY(-11px) rotate(3deg) scale(1.26); box-shadow: 0 16px 34px rgb(23 33 77 / .2); }
+  .panel li:hover img { transform: translateY(-11px) rotate(3deg) scale(1.26); box-shadow: 0 16px 34px rgb(84 58 32 / .2); }
   .panel li:hover span { color: var(--cobalt); }
 }
 
 @media (max-width: 1079px) {
-  .section { padding-top: 60px; padding-bottom: 40px; }
+  .section { padding-top: 72px; padding-bottom: 56px; }
   .section > div:first-child { margin-bottom: 20px; }
   .grid { grid-template: calc(232 * var(--u)) auto / calc(300 * var(--u)) 1fr; gap: 14px; }
   .panel { padding: 20px; }
@@ -45,8 +45,8 @@
 }
 @media (min-width: 640px) and (max-width: 760px) { .text { width: auto; } .panel .button { position: static; margin-top: 12px; } }
 @media (max-width: 639px) {
-  .section { padding-top: 44px; padding-bottom: 28px; }
-  .grid { display: grid; grid-template: none / 1fr; }
+  .section { padding-top: 52px; padding-bottom: 44px; }
+  .grid { display: grid; grid-template: none / minmax(0, 1fr); }
   .reel { grid-row: auto; height: calc(635 * var(--u)); }
   .words { left: 24px; bottom: 30px; font-size: 16px; }
   .words b { font-size: 24px; line-height: 30px; }
@@ -56,4 +56,18 @@
   .panel h3 { font-size: 23px; }
   .panel ul { grid-template-columns: 1fr 1fr; gap: 14px 8px; }
   .panel .button { position: static; order: 1; margin-top: 16px; min-height: 52px; font-size: 16px; }
+}
+
+/* Phones: fewer boxes, more air. */
+@media (max-width: 639px) {
+  .section > div:first-child { margin-bottom: 28px; }
+  .grid { gap: 20px; }
+  .reel { height: calc(460 * var(--u)); }
+  .panel { padding: 28px 24px 24px; }
+  .panel p { font-size: 16px; line-height: 25px; }
+  /* The four designs sit in one row that swipes. */
+  .panel ul { display: flex; gap: 14px; margin: 24px -24px 0; padding-inline: 24px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: 24px; scrollbar-width: none; }
+  .panel ul::-webkit-scrollbar { display: none; }
+  .panel li { flex: none; width: 136px; scroll-snap-align: start; }
+  .panel .button { margin-top: 24px; }
 }

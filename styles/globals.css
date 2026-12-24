@@ -74,7 +74,8 @@ ul, ol { list-style: none; padding: 0; }
 @media (max-width: 639px) {
   body { font-size: 16px; }
   h1 { font-size: clamp(34px, 10.26vw, 40px); }
-  h2 { font-size: clamp(26px, 7.7vw, 30px); }
+  h2 { font-size: clamp(25px, 7.2vw, 28px); line-height: 1.16; }
+  h1, h2, h3 { text-wrap: balance; }
   .only-phone { display: revert; }
   .not-phone { display: none !important; }
 }

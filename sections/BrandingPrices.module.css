@@ -10,7 +10,7 @@
   .card:hover .text, .card:hover b { color: #fff; }
 }
 @media (max-width: 1079px) {
-  .section { padding-top: 60px; padding-bottom: 40px; }
+  .section { padding-top: 72px; padding-bottom: 56px; }
   .section > div:first-child { margin-bottom: 20px; }
   .grid { grid-template-columns: 1fr 1fr; gap: 12px; }
   .card { position: relative; min-height: 150px; padding: 18px 20px; border-radius: 24px; background: #fff; box-shadow: var(--sh-year); }
@@ -20,7 +20,7 @@
   .ask { margin-top: auto; color: var(--cobalt); }
 }
 @media (max-width: 639px) {
-  .section { padding-top: 44px; padding-bottom: 28px; }
+  .section { padding-top: 52px; padding-bottom: 44px; }
   .grid { grid-template-columns: 1fr; }
   .card { min-height: 122px; }
 }

@@ -12,7 +12,7 @@
 .tabs img { width: calc(84 * var(--u)); height: calc(80 * var(--u)); object-fit: cover; border-radius: 10px; }
 @media (hover: hover) and (pointer: fine) { .tabs button[aria-selected='false']:hover { background: #fff6f0; } }
 @media (max-width: 1079px) {
-  .section { padding-block: 60px 40px; background: var(--bg); }
+  .section { padding-block: 72px 56px; background: var(--bg); }
   .section .head { margin-bottom: 20px; }
   .section .head p { margin-top: 6px; color: var(--muted); }
   .viewer { display: block; }
@@ -22,7 +22,7 @@
   .tabs img { width: 100%; height: calc(88 * var(--u)); }
 }
 @media (max-width: 639px) {
-  .section { padding-block: 44px 28px; }
+  .section { padding-block: 52px 44px; }
   .section .head p { font-size: 15px; line-height: 23px; }
   .section .head { margin-bottom: 20px; }
   .big { height: calc(240 * var(--u)); border-radius: 22px; }

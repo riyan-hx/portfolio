@@ -8,3 +8,21 @@ export const whenWrong = (right: string) =>
   `It’s ${right[0].toLowerCase()}${right.slice(1)}. If you missed it, a customer could too. That’s on the design.`
 
 export const LOOK_MS = 5000
+/** The website stays this much longer once the timer has gone. */
+export const EXTRA_MS = 2000
+
+/** What we say after an answer. `ms` is how long the website had been showing. */
+export function reply(round: number, picked: number, ms: number) {
+  const { answers, right, why } = rounds[round]
+  const name = answers[right]
+  if (picked !== right) {
+    return {
+      title: 'Not this one',
+      text: ms < 2000 ? `It’s ${name[0].toLowerCase()}${name.slice(1)}. That was a quick guess, so take another look.` : whenWrong(name),
+    }
+  }
+  if (ms < 1000) return { title: 'Under 1 second!', text: `That’s impressive. ${why}` }
+  if (ms < 2000) return { title: 'Under 2 seconds!', text: `That’s impressive. ${why}` }
+  if (ms < LOOK_MS) return { title: `Yes, under ${Math.floor(ms / 1000) + 1} seconds`, text: why }
+  return { title: 'Yes, you got it', text: why }
+}

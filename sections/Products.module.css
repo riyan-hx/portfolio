@@ -12,20 +12,20 @@
 .dashboard .text h3 { font-size: 28px; line-height: 34px; }
 .dashboard .text p { margin-top: 6px; font-size: 16px; line-height: 24px; }
 
-.screen { position: absolute; z-index: 2; border: 6px solid #fff; border-radius: 16px; overflow: hidden; background: #fff; box-shadow: 0 24px 54px rgb(23 33 77 / .28); transition: transform 450ms var(--ease-out); }
+.screen { position: absolute; z-index: 2; border: 6px solid #fff; border-radius: 16px; overflow: hidden; background: #fff; box-shadow: 0 24px 54px rgb(84 58 32 / .28); transition: transform 450ms var(--ease-out); }
 .screen img { width: 100%; height: auto; }
 .dashboard .screen { left: calc(32 * var(--u)); top: calc(166 * var(--u)); width: calc(700 * var(--u)); }
 .liva .screen { left: calc(204 * var(--u)); top: calc(104 * var(--u)); width: calc(380 * var(--u)); border-width: 5px; border-radius: 12px; transform-origin: 40% 60%; }
 .liva .text { width: calc(158 * var(--u)); }
 
-.phone { position: absolute; z-index: 2; left: calc(238 * var(--u)); top: calc(54 * var(--u)); width: calc(136 * var(--u)); border: 4px solid #15171f; border-radius: calc(17.7 * var(--u)); overflow: hidden; box-shadow: 0 16px 34px rgb(23 33 77 / .22); transform: rotate(-3deg); transition: transform 450ms var(--ease-out); }
+.phone { position: absolute; z-index: 2; left: calc(238 * var(--u)); top: calc(54 * var(--u)); width: calc(136 * var(--u)); border: 4px solid #15171f; border-radius: calc(17.7 * var(--u)); overflow: hidden; box-shadow: 0 16px 34px rgb(84 58 32 / .22); transform: rotate(-3deg); transition: transform 450ms var(--ease-out); }
 .phone img { width: 100%; height: auto; border-radius: calc(13 * var(--u)); }
 .back { left: calc(346 * var(--u)); top: calc(82 * var(--u)); transform: rotate(7deg); }
 
 /* At rest the small card lies exactly over the same part of the screen, so it cannot be seen. */
-.pop { position: absolute; z-index: 4; left: 0; top: 0; width: calc(300 * var(--u)); height: calc(240 * var(--u)); border-radius: 18px; overflow: hidden; opacity: 0; transform-origin: 0 0; transform: translate(calc(71 * var(--u)), calc(240 * var(--u))) scale(.6667); box-shadow: 0 24px 54px rgb(23 33 77 / .34); transition: transform 450ms var(--ease-out), opacity 150ms var(--ease-out); }
+.pop { position: absolute; z-index: 4; left: 0; top: 0; width: calc(300 * var(--u)); height: calc(240 * var(--u)); border-radius: 18px; overflow: hidden; opacity: 0; transform-origin: 0 0; transform: translate(calc(71 * var(--u)), calc(240 * var(--u))) scale(.6667); box-shadow: 0 24px 54px rgb(84 58 32 / .34); transition: transform 450ms var(--ease-out), opacity 150ms var(--ease-out); }
 .pop img { position: absolute; left: calc(-58 * var(--u)); top: calc(-111 * var(--u)); width: calc(1050 * var(--u)); max-width: none; height: auto; }
-.note { position: absolute; z-index: 5; padding: 8px 18px 10px; border-radius: 14px; background: #fff; box-shadow: 0 8px 22px rgb(23 33 77 / .18); font: 400 24px/28px var(--font-hand); color: var(--cobalt); white-space: nowrap; transform: translateY(8px) rotate(-3deg); opacity: 0; transition: transform 450ms var(--ease-out), opacity 250ms var(--ease-out); }
+.note { position: absolute; z-index: 5; padding: 8px 18px 10px; border-radius: 14px; background: #fff; box-shadow: 0 8px 22px rgb(84 58 32 / .18); font: 400 24px/28px var(--font-hand); color: var(--cobalt); white-space: nowrap; transform: translateY(8px) rotate(-3deg); opacity: 0; transition: transform 450ms var(--ease-out), opacity 250ms var(--ease-out); }
 .dashboard .note { left: calc(330 * var(--u)); top: calc(54 * var(--u)); }
 .evo .note, .liva .note { left: calc(22 * var(--u)); bottom: 22px; }
 
@@ -40,7 +40,7 @@
 }
 
 @media (max-width: 1079px) {
-  .section { padding-top: 60px; padding-bottom: 40px; }
+  .section { padding-top: 72px; padding-bottom: 56px; }
   .section > div:first-child { margin-bottom: 20px; }
   .grid { grid-template-columns: 1fr 1fr; gap: 14px; }
   .dashboard { grid-column: span 2; grid-row: auto; height: calc(500 * var(--u)); }
@@ -57,7 +57,7 @@
   .pop, .note { display: none; }
 }
 @media (max-width: 639px) {
-  .section { padding-top: 44px; padding-bottom: 28px; }
+  .section { padding-top: 52px; padding-bottom: 44px; }
   .grid { grid-template-columns: 1fr; }
   .dashboard { grid-column: auto; height: calc(350 * var(--u)); }
   .dashboard .screen { left: calc(16 * var(--u)); top: calc(126 * var(--u)); width: calc(516 * var(--u)); }
@@ -70,4 +70,10 @@
   .front { left: calc(207 * var(--u)); top: calc(50 * var(--u)); width: calc(120 * var(--u)); }
   .back { left: calc(298 * var(--u)); top: calc(76 * var(--u)); width: calc(120 * var(--u)); }
   .liva .screen { left: calc(90 * var(--u)); top: calc(110 * var(--u)); }
+}
+
+/* Phones: fewer boxes, more air. */
+@media (max-width: 639px) {
+  .section > div:first-child { margin-bottom: 28px; }
+  .grid { gap: 20px; }
 }

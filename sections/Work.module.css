@@ -3,13 +3,14 @@
 .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
 .section .all { display: flex; width: fit-content; margin: 40px auto 0; }
 @media (max-width: 1079px) {
-  .section { padding-top: 60px; padding-bottom: 40px; }
+  .section { padding-top: 72px; padding-bottom: 56px; }
   .section > div:first-child { margin-bottom: 20px; }
   .grid { gap: 14px; }
   .section .all { margin: 14px 0 0; min-height: 52px; padding-inline: 24px; }
 }
 @media (max-width: 639px) {
-  .section { padding-top: 44px; padding-bottom: 28px; }
-  .grid { grid-template-columns: 1fr; }
-  .section .all { width: 100%; }
+  .section { padding-top: 52px; padding-bottom: 44px; }
+  .grid { grid-template-columns: 1fr; gap: 20px; }
+  .section > div:first-child { margin-bottom: 28px; }
+  .section .all { width: 100%; margin-top: 24px; }
 }

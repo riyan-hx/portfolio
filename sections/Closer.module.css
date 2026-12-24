@@ -15,7 +15,7 @@
   .card:hover i { background: var(--cobalt); color: #fff; }
 }
 @media (max-width: 1079px) {
-  .section { padding-top: 60px; padding-bottom: 40px; }
+  .section { padding-top: 72px; padding-bottom: 56px; }
   .section > div:first-child { margin-bottom: 20px; }
   .grid { gap: 12px; }
   .card { min-height: 290px; background: #fff; box-shadow: var(--sh-year); }
@@ -28,7 +28,7 @@
   .card i { display: none; }
 }
 @media (max-width: 639px) {
-  .section { padding-top: 44px; padding-bottom: 28px; }
+  .section { padding-top: 52px; padding-bottom: 44px; }
   .grid { grid-template-columns: 1fr; }
   .card { display: flex; align-items: center; min-height: 118px; }
   .pic { flex: none; width: calc(134 * var(--u)); height: 98px; border-radius: 14px; }
@@ -38,4 +38,10 @@
   .text h3 { font-size: 20px; }
   .text > span { font-size: 14px; line-height: 19px; }
   .card i { display: grid; right: 8px; top: 50%; translate: 0 -50%; background: none; }
+}
+
+/* Phones: fewer boxes, more air. */
+@media (max-width: 639px) {
+  .section > div:first-child { margin-bottom: 28px; }
+  .grid { gap: 16px; }
 }

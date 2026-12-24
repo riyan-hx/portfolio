@@ -17,7 +17,7 @@
 .main img { width: 100%; height: 100%; object-fit: cover; }
 .facts { width: 100%; margin-top: 18px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px 32px; text-align: left; }
 .facts div { border-top: 1px solid var(--rule); padding-top: 14px; }
-.facts dt { font-size: 14px; line-height: 21px; color: #626a7e; }
+.facts dt { font-size: 14px; line-height: 21px; color: #6f665b; }
 .facts dd { margin: 4px 0 0; font-size: 17px; line-height: 26px; font-weight: 500; }
 
 /* Idea and five seconds */
@@ -33,19 +33,19 @@
 /* Heading row */
 .head { display: flex; align-items: center; justify-content: space-between; gap: 24px; margin-bottom: 26px; }
 .note { font-size: 26px; line-height: 30px; }
-.small { margin-top: 26px; font-size: 14px; line-height: 21px; color: #626a7e; }
+.small { margin-top: 26px; font-size: 14px; line-height: 21px; color: #6f665b; }
 
 /* Wide blocks */
 .window { position: relative; height: 720px; border-radius: 36px; background: var(--panel); overflow: hidden; }
-.window > div { position: absolute; inset: 44px calc(80 * var(--u)) 0; display: flex; flex-direction: column; border-radius: 20px 20px 0 0; background: #fff; overflow: hidden; box-shadow: 0 18px 44px -8px rgb(23 33 77 / .14); }
-.bar { flex: none; height: 38px; background: radial-gradient(circle 4.5px at 20.5px 50%, #cfd6e8 98%, #0000), radial-gradient(circle 4.5px at 36.5px 50%, #cfd6e8 98%, #0000), radial-gradient(circle 4.5px at 52.5px 50%, #cfd6e8 98%, #0000); }
+.window > div { position: absolute; inset: 44px calc(80 * var(--u)) 0; display: flex; flex-direction: column; border-radius: 20px 20px 0 0; background: #fff; overflow: hidden; box-shadow: 0 18px 44px -8px rgb(84 58 32 / .14); }
+.bar { flex: none; height: 38px; background: radial-gradient(circle 4.5px at 20.5px 50%, #e2d8cb 98%, #0000), radial-gradient(circle 4.5px at 36.5px 50%, #e2d8cb 98%, #0000), radial-gradient(circle 4.5px at 52.5px 50%, #e2d8cb 98%, #0000); }
 .scroll { flex: 1; min-height: 0; overflow: hidden auto; }
 .scroll:focus-visible { outline-offset: -4px; }
 .scroll img { width: 100%; height: auto; }
 .picture { border-radius: 32px; overflow: hidden; }
 .picture img { width: 100%; height: auto; }
 .inPanel { padding: 5%; border-radius: 36px; background: var(--panel); }
-.inPanel img { width: 100%; height: auto; border-radius: 18px; box-shadow: 0 18px 44px -8px rgb(23 33 77 / .14); }
+.inPanel img { width: 100%; height: auto; border-radius: 18px; box-shadow: 0 18px 44px -8px rgb(84 58 32 / .14); }
 .pictures { display: grid; grid-template-columns: 552fr 155fr 381fr; gap: calc(16 * var(--u)); }
 .pictures span { border-radius: 28px; overflow: hidden; }
 .pictures span:nth-child(1) { aspect-ratio: 552 / 368; }
@@ -58,7 +58,7 @@
 
 .phones { display: grid; grid-template-columns: repeat(3, 1fr); gap: calc(32 * var(--u)); }
 .phones span { display: block; padding: calc(36 * var(--u)) calc(36 / 352 * 100%); border-radius: 32px; background: var(--card); }
-.phones img { width: 100%; height: auto; border-radius: 30px; box-shadow: 0 18px 44px -8px rgb(23 33 77 / .14); }
+.phones img { width: 100%; height: auto; border-radius: 30px; box-shadow: 0 18px 44px -8px rgb(84 58 32 / .14); }
 .phones h3 { margin-top: 26px; font-size: 24px; line-height: 1.12; }
 .phones p { margin-top: 10px; font-size: 16px; line-height: 24px; color: var(--muted); }
 
@@ -79,7 +79,7 @@
 .frame { position: relative; aspect-ratio: 656 / 440; border-radius: 28px; overflow: hidden; }
 .frame img { width: 100%; height: 100%; object-fit: cover; }
 .panel { display: grid; grid-template: 100% / 100%; place-items: center; }
-.panel img { width: var(--w, auto); height: var(--h, auto); border-radius: 14px; box-shadow: 0 18px 44px -8px rgb(23 33 77 / .14); }
+.panel img { width: var(--w, auto); height: var(--h, auto); border-radius: 14px; box-shadow: 0 18px 44px -8px rgb(84 58 32 / .14); }
 .panel[data-bare] img { border-radius: 0; box-shadow: none; }
 .panel[data-cut] { display: block; }
 .panel[data-cut] img { position: absolute; top: var(--top); left: 50%; translate: -50%; }
@@ -152,7 +152,7 @@
   .small { margin-top: 18px; }
   .window { height: 520px; border-radius: 26px; }
   .window > div { inset: 12px 12px 0; border-radius: 16px 16px 0 0; }
-  .bar { height: 28px; background: radial-gradient(circle 3.5px at 19.5px 50%, #cfd6e8 98%, #0000), radial-gradient(circle 3.5px at 31.5px 50%, #cfd6e8 98%, #0000), radial-gradient(circle 3.5px at 43.5px 50%, #cfd6e8 98%, #0000); }
+  .bar { height: 28px; background: radial-gradient(circle 3.5px at 19.5px 50%, #e2d8cb 98%, #0000), radial-gradient(circle 3.5px at 31.5px 50%, #e2d8cb 98%, #0000), radial-gradient(circle 3.5px at 43.5px 50%, #e2d8cb 98%, #0000); }
   .picture { border-radius: 20px; }
   .inPanel { padding: 3%; border-radius: 22px; }
   .inPanel img { border-radius: 12px; }

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { messages } from '@/content/messages'
-import { rounds, whenWrong } from '@/content/game'
+import { reply, rounds, whenWrong } from '@/content/game'
 import { businesses, plans } from '@/content/planner'
 import { brandingPrices } from '@/content/branding'
 import { filters } from '@/content/filters'
@@ -45,20 +45,35 @@ describe('price tool', () => {
 })
 
 describe('game', () => {
-  const play = (pick: (r: number) => number) => {
+  const play = (pick: (r: number) => number, early = false) => {
     let s: Game = game(gameStart, { type: 'begin' })
     for (let r = 0; r < 3; r++) {
       expect([s.phase, s.round]).toEqual(['look', r])
-      s = game(s, { type: 'timeUp' })
-      expect(s.phase).toBe('ask')
-      s = game(s, { type: 'answer', pick: pick(r) })
+      if (!early) {
+        s = game(s, { type: 'timeUp' })
+        expect(s.phase).toBe('ask')
+      }
+      s = game(s, { type: 'answer', pick: pick(r), ms: 1500 })
+      expect(s).toMatchObject({ phase: 'result', ms: 1500 })
+      // The clock can still run out after an early answer. Nothing may change.
+      expect(game(s, { type: 'timeUp' })).toBe(s)
       // A second tap must not score twice.
-      expect(game(s, { type: 'answer', pick: pick(r) })).toBe(s)
+      expect(game(s, { type: 'answer', pick: pick(r), ms: 1600 })).toBe(s)
       s = game(s, { type: 'next' })
     }
     return s
   }
   it('gives 3 of 3', () => expect(play((r) => rounds[r].right)).toMatchObject({ phase: 'end', score: 3 }))
+  it('takes answers before the time is up', () => expect(play((r) => rounds[r].right, true)).toMatchObject({ phase: 'end', score: 3 }))
+  it.each([[999, 'Under 1 second!'], [1000, 'Under 2 seconds!'], [1999, 'Under 2 seconds!'], [2000, 'Yes, under 3 seconds'], [4999, 'Yes, under 5 seconds'], [5000, 'Yes, you got it'], [7000, 'Yes, you got it']])('right after %i ms', (ms, title) => {
+    const r = reply(0, rounds[0].right, ms)
+    expect(r.title).toBe(title)
+    expect(r.text.includes('impressive')).toBe(ms < 2000)
+  })
+  it('never praises a wrong answer', () => {
+    expect(reply(0, 0, 500)).toEqual({ title: 'Not this one', text: 'It’s a drone company. That was a quick guess, so take another look.' })
+    expect(reply(0, 0, 3000).text).toBe(whenWrong('A drone company'))
+  })
   it('gives 0 of 3', () => expect(play((r) => (rounds[r].right + 1) % 3)).toMatchObject({ phase: 'end', score: 0 }))
   it('starts again from 0', () => expect(game(play((r) => rounds[r].right), { type: 'again' })).toEqual(gameStart))
   it('explains a wrong answer', () => expect(whenWrong('An adventure park')).toMatch(/^It’s an adventure park\. If/))

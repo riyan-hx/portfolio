@@ -13,12 +13,12 @@
 }
 @media (min-width: 1080px) and (hover: hover) and (pointer: fine) {
   .board li:hover { z-index: 5; }
-  .board li:hover figure { transform: translateY(-6px) scale(1.14); box-shadow: 0 26px 54px rgb(23 33 77 / .3); }
+  .board li:hover figure { transform: translateY(-6px) scale(1.14); box-shadow: 0 26px 54px rgb(84 58 32 / .3); }
   .board li:hover figcaption { opacity: 1; }
 }
 @media (min-width: 1080px) and (not (hover: hover)) { .board figcaption { opacity: 1; } }
 @media (max-width: 1079px) {
-  .section { padding-top: 60px; padding-bottom: 40px; }
+  .section { padding-top: 72px; padding-bottom: 56px; }
   .section > div:first-child > div { margin-bottom: 0; }
   .board { display: flex; align-items: center; gap: 22px; overflow-x: auto; scroll-snap-type: x proximity; scrollbar-width: none; padding-block: 36px 34px; padding-inline: calc((100% - var(--wrap)) / 2 + 4px); }
   .board::-webkit-scrollbar { display: none; }
@@ -29,7 +29,7 @@
 }
 @media (min-width: 1080px) { .section .swipe { display: none; } }
 @media (max-width: 639px) {
-  .section { padding-top: 44px; padding-bottom: 28px; }
+  .section { padding-top: 52px; padding-bottom: 44px; }
   .board { padding-block: 32px 28px; }
   .board li[data-wide] { width: 300px; height: 194px; }
 }

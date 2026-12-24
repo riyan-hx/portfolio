@@ -1,10 +1,10 @@
 .list { display: grid; gap: 12px; }
-.item { padding: 5px; border-radius: 26px; background: #e1e7f5; }
+.item { padding: 5px; border-radius: 26px; background: #f0e6da; }
 .back { display: flex; flex-direction: column-reverse; padding-top: 10px; border-radius: 22px; background: var(--ink); overflow: hidden; }
 .back h3 { position: relative; letter-spacing: 0; }
 .back button {
   display: flex; align-items: center; gap: 16px; width: 100%; min-height: 80px; padding: 12px 18px 12px 22px;
-  border-radius: 0 0 21px 21px; background: #f6f8fe; font: 500 20px/26px var(--font-text);
+  border-radius: 0 0 21px 21px; background: #fffaf4; font: 500 20px/26px var(--font-text);
 }
 .back b { min-width: 36px; font: 500 26px/1 var(--font-head); letter-spacing: -.02em; }
 .back span { flex: 1; }
@@ -24,4 +24,9 @@
   .back button { gap: 12px; padding: 12px 10px 12px 14px; font-size: 16px; line-height: 22px; }
   .back b { min-width: 24px; font-size: 18px; }
   .answer p { min-height: 0; padding: 20px 20px 18px; font-size: 16px; line-height: 23px; }
+}
+
+/* Phones: fewer boxes, more air. */
+@media (max-width: 639px) {
+  .list { gap: 14px; }
 }

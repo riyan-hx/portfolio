@@ -11,10 +11,10 @@ import { WaLink } from '../ui/WaLink'
 import s from './Footer.module.css'
 
 const Postmark = () => (
-  <svg viewBox="0 0 190 110" className={s.postmark} fill="none" stroke="#4f576b" strokeWidth="1.5" aria-hidden="true">
+  <svg viewBox="0 0 190 110" className={s.postmark} fill="none" stroke="#5f574e" strokeWidth="1.5" aria-hidden="true">
     <circle cx="51" cy="55" r="49" /><circle cx="51" cy="55" r="35" />
     {[35, 55, 75].map((y) => <path key={y} d={`M${y === 55 ? 100 : 96} ${y}q11-10 22 0t22 0 22 0 22 0`} />)}
-    <text x="51" y="60" textAnchor="middle" fill="#4f576b" stroke="none" fontSize="15" fontWeight="500">2026</text>
+    <text x="51" y="60" textAnchor="middle" fill="#5f574e" stroke="none" fontSize="15" fontWeight="500">2026</text>
   </svg>
 )
 

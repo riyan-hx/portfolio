@@ -1,23 +1,23 @@
 :root {
   /* Colours */
-  --bg: #fbfcff;
+  --bg: #fffcf8;
   --surface: #fff;
-  --ink: #10131f;
-  --muted: #4f576b;
-  --muted-2: #565d70;
-  --soft: #737a8f;
-  --card-text: #2b3142;
+  --ink: #1a1613;
+  --muted: #5f574e;
+  --muted-2: #655c53;
+  --soft: #73685c;
+  --card-text: #3a332c;
   --cobalt: #1d43d8;
   --cobalt-light: #dbe6ff;
-  --nav-line: #e2e8f5;
+  --nav-line: #eee6db;
   --nav-highlight: #eaf0ff;
-  --card: #eff2fa;
-  --panel: #e9eefb;
-  --board: #e4edff;
-  --footer: #e4ecff;
-  --tile: #f2f4fa;
-  --rule: #d7dcea;
-  --table-line: #e3e8f4;
+  --card: #f7f0e7;
+  --panel: #f8efe4;
+  --board: #f6ece0;
+  --footer: #f9eee2;
+  --tile: #f6f0e8;
+  --rule: #e3d9cc;
+  --table-line: #ece3d7;
   --game-stage: #dbe9ff;
   --game-curtain: #cfe3ff;
   --marker: #b9dcff;
@@ -35,19 +35,19 @@
   --font-hand: var(--f-hand), 'Comic Sans MS', cursive;
 
   /* Shadows */
-  --sh-panel: 0 24px 60px rgb(23 33 77 / .16);
-  --sh-phone: 0 24px 50px rgb(23 33 77 / .32);
-  --sh-alert: 0 16px 36px rgb(23 33 77 / .24);
-  --sh-hint: 0 8px 20px rgb(23 33 77 / .14);
-  --sh-photo: 0 12px 28px -8px rgb(13 26 89 / .18);
-  --sh-sleeve: 0 14px 30px -10px rgb(13 26 89 / .12);
-  --sh-button: 0 10px 22px -8px rgb(13 26 89 / .30);
-  --sh-round: 0 4px 14px rgb(28 41 89 / .14);
-  --sh-table: 0 18px 48px rgb(23 33 77 / .10);
-  --sh-year: 0 8px 22px rgb(23 33 77 / .08);
-  --sh-year-open: 0 20px 44px rgb(23 33 77 / .16);
-  --sh-print: 0 6px 16px rgb(23 33 77 / .14);
-  --sh-step: 0 10px 24px -6px rgb(12 26 74 / .16);
+  --sh-panel: 0 24px 60px rgb(84 58 32 / .16);
+  --sh-phone: 0 24px 50px rgb(84 58 32 / .32);
+  --sh-alert: 0 16px 36px rgb(84 58 32 / .24);
+  --sh-hint: 0 8px 20px rgb(84 58 32 / .14);
+  --sh-photo: 0 12px 28px -8px rgb(84 58 32 / .18);
+  --sh-sleeve: 0 14px 30px -10px rgb(84 58 32 / .12);
+  --sh-button: 0 10px 22px -8px rgb(84 58 32 / .30);
+  --sh-round: 0 4px 14px rgb(84 58 32 / .14);
+  --sh-table: 0 18px 48px rgb(84 58 32 / .10);
+  --sh-year: 0 8px 22px rgb(84 58 32 / .08);
+  --sh-year-open: 0 20px 44px rgb(84 58 32 / .16);
+  --sh-print: 0 6px 16px rgb(84 58 32 / .14);
+  --sh-step: 0 10px 24px -6px rgb(84 58 32 / .16);
 
   /* Motion */
   --ease-out: cubic-bezier(0, 0, .58, 1);
@@ -79,7 +79,7 @@
 
 @media (max-width: 639px) {
   :root {
-    --margin: 16px;
+    --margin: clamp(16px, 6.15vw, 24px);
     --u: calc(var(--wrap) / 358);
     --t: clamp(.86px, var(--u), 1px);
   }

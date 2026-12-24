@@ -6,15 +6,22 @@
 .questions { padding-top: var(--gap); }
 @media (max-width: 1079px) {
   .talk, .questions { display: block; }
-  .talk { padding-top: 60px; padding-bottom: 40px; }
+  .talk { padding-top: 72px; padding-bottom: 56px; }
   .talk p { margin-top: 12px; font-size: 16px; line-height: 24px; }
   .talk .button { margin-top: 14px; }
-  .questions { padding-top: 60px; padding-bottom: 40px; }
+  .questions { padding-top: 72px; padding-bottom: 56px; }
   .questions h2 { margin-bottom: 20px; }
 }
 @media (max-width: 639px) {
-  .talk { padding-top: 44px; padding-bottom: 28px; }
+  .talk { padding-top: 52px; padding-bottom: 44px; }
   .talk h2, .questions h2 { line-height: 1.12; }
   .talk .button { width: 100%; }
-  .questions { padding-top: 44px; padding-bottom: 28px; }
+  .questions { padding-top: 52px; padding-bottom: 44px; }
+}
+
+/* Phones: fewer boxes, more air. */
+@media (max-width: 639px) {
+  .talk p { line-height: 26px; }
+  .talk .button { margin-top: 24px; }
+  .questions h2 { margin-bottom: 28px; }
 }

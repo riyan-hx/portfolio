@@ -79,12 +79,13 @@
   .fan li { width: 240px; height: 314px; scroll-snap-align: start; }
 }
 @media (max-width: 639px) {
-  .hero { padding-top: 104px; min-height: 439px; }
-  .title h1 { font-size: clamp(38px, 11.8vw, 46px); line-height: 1.07; }
+  .hero { padding: 124px 0 48px; min-height: 0; }
+  .title h1 { font-size: clamp(34px, 10.8vw, 42px); line-height: 1.12; }
   .title .one { right: -36px; top: -14px; }
-  .title .three { left: -32px; top: 122px; }
-  .hero p { margin-top: 14px; font-size: 16px; line-height: 24px; }
-  .actions { justify-content: center; gap: 20px; }
+  .title .three { left: -30px; top: 112px; }
+  .hero p { margin-top: 20px; font-size: 16px; line-height: 26px; }
+  .actions { margin-top: 28px; justify-content: center; gap: 18px; font-size: 15px; }
+  .fan { gap: 16px; }
   .split span { min-width: 0; font-size: 15px; }
   .fan li { width: 236px; height: 308px; }
 }

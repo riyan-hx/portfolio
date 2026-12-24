@@ -16,7 +16,7 @@
   -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); box-shadow: var(--sh-sleeve);
 }
 .sleeve h2, .sleeve h3 { font-size: 28px; line-height: 34px; }
-.sleeve > span > span { display: block; margin-top: 4px; font-size: 16px; line-height: 24px; color: #474f64; }
+.sleeve > span > span { display: block; margin-top: 4px; font-size: 16px; line-height: 24px; color: #5a5148; }
 .sleeve i { flex: none; width: 48px; height: 48px; border-radius: 50%; display: grid; place-items: center; background: var(--ink); color: #fff; transition: background-color 450ms var(--ease-smooth), color 450ms var(--ease-smooth); }
 
 @media (hover: hover) and (pointer: fine) {
@@ -33,3 +33,12 @@
   .sleeve i { width: 40px; height: 40px; }
 }
 @media (max-width: 360px) { .sleeve h2, .sleeve h3 { font-size: 20px; line-height: 23px; } .sleeve > span > span { font-size: 14px; line-height: 19px; } }
+
+/* Phones: fewer boxes, more air. */
+@media (max-width: 639px) {
+  .card { height: calc(464 * var(--c)); }
+  .main { top: calc(44 * var(--c)); }
+  .side { top: calc(68 * var(--c)); }
+  .sleeve { top: auto; bottom: calc(20 * var(--c)); height: auto; padding: 0 calc(16 * var(--c)); border: 0; background: none; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
+  .sleeve h2, .sleeve h3 { font-size: 20px; line-height: 26px; }
+}

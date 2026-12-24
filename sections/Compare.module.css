@@ -13,7 +13,7 @@
 .table tbody tr > :first-child::before { left: 32px !important; }
 .table tbody tr > :last-child::before { right: 32px !important; }
 .yes { color: var(--cobalt); }
-.no { color: #a5adc2; }
+.no { color: #b5aa9d; }
 .table .pick th, .table .pick td { height: 86px; padding-top: 17px; vertical-align: top; }
 .table .pick td { font-size: 16px; line-height: 23px; color: var(--muted); }
 .table .ask td { vertical-align: top; padding-top: 14px; }
@@ -25,14 +25,14 @@
 .cards ul { margin-top: 7px; }
 .cards li { position: relative; padding: 4px 0 4px 31px; font-size: 16px; line-height: 22px; }
 .cards li svg { position: absolute; left: 0; top: 5px; width: 20px; height: 20px; }
-.cards li[data-no] { color: var(--soft-text, #6b7286); }
+.cards li[data-no] { color: var(--soft-text, #786e63); }
 .cards p { margin: 5px 0 10px; font-size: 15px; line-height: 21px; color: var(--muted); }
 .cards article > a { margin-top: auto; }
 .cards article[data-both] { background: var(--cobalt-light); }
 .cards article[data-both] h3 { color: var(--cobalt); }
 
 @media (min-width: 640px) and (max-width: 1079px) {
-  .section { padding-top: 60px; padding-bottom: 40px; }
+  .section { padding-top: 72px; padding-bottom: 56px; }
   .section .head { margin-bottom: 16px; }
   .cards { display: grid; grid-template-columns: repeat(3, 1fr); }
   .cards article { padding: 16px 16px 18px; }
@@ -41,7 +41,7 @@
   .cards p { font-size: 15px; line-height: 20px; }
 }
 @media (max-width: 639px) {
-  .section { padding-top: 44px; padding-bottom: 28px; }
+  .section { padding-top: 52px; padding-bottom: 44px; }
   .section .head { margin-bottom: 18px; }
   .section .head p { font-size: 15px; line-height: 23px; }
   .cards article[data-both] { order: -1; }

@@ -30,7 +30,7 @@
 .means { width: fit-content; margin-top: 10px; padding: 6px 12px; border-radius: 16px; background: var(--cobalt-light); color: var(--cobalt); font: 500 15px/21px var(--font-head); letter-spacing: -.02em; }
 
 @media (max-width: 1079px) {
-  .section { --closed: calc(128 * var(--u)); --open: calc(340 * var(--u)); --row: calc(10 * var(--u)); --img: calc(400 * var(--u)); --tall: 360px; --short: 230px; padding-top: 60px; padding-bottom: 40px; }
+  .section { --closed: calc(128 * var(--u)); --open: calc(340 * var(--u)); --row: calc(10 * var(--u)); --img: calc(400 * var(--u)); --tall: 360px; --short: 230px; padding-top: 72px; padding-bottom: 56px; }
   .section > div:first-child { margin-bottom: 20px; }
   .photo { left: 8px; right: 8px; top: 8px; }
   .photo img { transform: translateX(calc(var(--shift) * -.8 * var(--u))); }
@@ -41,7 +41,7 @@
   .more { top: 304px; }
 }
 @media (max-width: 639px) {
-  .section { --h: 88px; --img: calc(338 * var(--u)); --openh: calc(200 * var(--u) + 205px); padding-top: 44px; padding-bottom: 28px; }
+  .section { --h: 88px; --img: calc(338 * var(--u)); --openh: calc(200 * var(--u) + 205px); padding-top: 52px; padding-bottom: 44px; }
   .row { flex-direction: column; gap: 10px; }
   .card, .card[data-open] { width: 100%; }
   .card { height: 88px; }
@@ -61,3 +61,9 @@
   .means { font-size: 14px; line-height: 19px; margin-top: 12px; }
 }
 @media (max-width: 359px) { .section { --openh: calc(200 * var(--u) + 230px); } }
+
+/* Phones: fewer boxes, more air. */
+@media (max-width: 639px) {
+  .section > div:first-child { margin-bottom: 28px; }
+  .row { gap: 14px; }
+}

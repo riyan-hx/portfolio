@@ -7,14 +7,14 @@
 /* --d is one design pixel of a 500 wide card. Colours belong to the place, not the card. */
 .deck { --d: var(--u); position: absolute; left: calc(480 * var(--u)); top: calc(144 * var(--u)); width: calc(500 * var(--d)); height: calc(320 * var(--d)); }
 .card, .hit { position: absolute; inset: 0; border-radius: 28px; transform: translate(calc(var(--x) * var(--d)), calc(var(--y) * var(--d))) rotate(var(--r)); }
-.card { z-index: var(--z); padding: calc(32 * var(--d)); background: var(--c); box-shadow: 0 8px 20px rgb(23 33 77 / .08); color: #1b2440; transition: transform 500ms var(--ease-out), background-color 250ms var(--ease-out), box-shadow 500ms var(--ease-out); }
+.card { z-index: var(--z); padding: calc(32 * var(--d)); background: var(--c); box-shadow: 0 8px 20px rgb(84 58 32 / .08); color: #1b2440; transition: transform 500ms var(--ease-out), background-color 250ms var(--ease-out), box-shadow 500ms var(--ease-out); }
 .card > * { display: block; transition: opacity 200ms var(--ease-out); }
 .card span { font-size: 14px; line-height: 20px; color: #39415a; }
 .card b { margin-top: 14px; font: 500 calc(30 * var(--t))/1.2 var(--font-head); letter-spacing: -.02em; color: var(--ink); }
 .card em { position: absolute; left: calc(32 * var(--d)); right: calc(32 * var(--d)); bottom: calc(30 * var(--d)); font: 500 16px/23px var(--font-text); letter-spacing: -.01em; }
 .card { --out: translate(38%, -8%) rotate(7deg); }
 .hit { --x: 0; --y: 0; --r: 2deg; z-index: 9; width: 100%; }
-.card[data-place='0'] { --x: 0; --y: 0; --r: 2deg; --c: #cfe3ff; --z: 5; box-shadow: 0 20px 44px rgb(23 33 77 / .18); }
+.card[data-place='0'] { --x: 0; --y: 0; --r: 2deg; --c: #cfe3ff; --z: 5; box-shadow: 0 20px 44px rgb(84 58 32 / .18); }
 .card[data-place='1'] { --x: 42; --y: -14; --r: -4deg; --c: #ffe9a8; --z: 4; }
 .card[data-place='2'] { --x: 78; --y: -24; --r: -8deg; --c: #d5f3ea; --z: 3; }
 .card[data-place='3'] { --x: 102; --y: -30; --r: -11deg; --c: #e6dcff; --z: 2; }
@@ -32,7 +32,7 @@
 
 @media (max-width: 1079px) {
   .card { --out: translate(-46%, -6%) rotate(-8deg); }
-  .section { height: auto; padding-top: 60px; padding-bottom: 40px; }
+  .section { height: auto; padding-top: 72px; padding-bottom: 56px; }
   .words { width: auto; padding: 0; }
   .section .head { margin-bottom: 0; }
   .section .head p { margin-top: 6px; font-size: 17px; line-height: 23px; max-width: 540px; }
@@ -41,7 +41,7 @@
   .more { margin-top: calc(90 * var(--u)); }
 }
 @media (max-width: 639px) {
-  .section { padding-top: 44px; padding-bottom: 28px; }
+  .section { padding-top: 52px; padding-bottom: 44px; }
   .section .head p { font-size: 16px; }
   .deck { --d: var(--u); width: calc(297 * var(--u)); height: calc(290 * var(--u)); left: calc(8 * var(--u)); margin-top: 42px; }
   .card { padding: calc(26 * var(--u)) calc(24 * var(--u)); }

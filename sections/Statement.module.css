@@ -3,7 +3,7 @@
 .mark { background: var(--i) 0 calc(50% + 10px) / 100% 20px no-repeat; padding-inline: 5px; }
 .keep { white-space: nowrap; }
 .pics { display: inline-flex; vertical-align: -8px; margin-left: 12px; }
-.pics img { width: 40px; height: 46px; object-fit: cover; border-radius: 9px; border: 2.5px solid #fff; box-shadow: 0 4px 10px rgb(23 33 77 / .18); }
+.pics img { width: 40px; height: 46px; object-fit: cover; border-radius: 9px; border: 2.5px solid #fff; box-shadow: 0 4px 10px rgb(84 58 32 / .18); }
 .pics picture:nth-child(1) img { transform: rotate(-7deg); }
 .pics picture:nth-child(2) img { margin-inline: -11px; z-index: 1; }
 .pics picture:nth-child(3) img { transform: rotate(7deg); }
