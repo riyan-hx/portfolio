@@ -2,7 +2,8 @@ import type { Metadata } from 'next'
 import { projectHref, type Project } from '@/content/projects'
 import { seo, site, type SeoKey } from '@/content/site'
 
-export const pageMeta = (key: SeoKey) => meta(key, seo[key])
+// A new file name makes WhatsApp fetch a new picture instead of its saved one.
+export const pageMeta = (key: SeoKey) => meta(key === 'home' ? 'home-customers' : key, seo[key])
 export const projectMeta = (p: Project) => meta(`work-${p.slug}`, { path: projectHref(p), title: p.seoTitle, description: p.intro })
 
 function meta(picture: string, { path, title, description }: { path: string; title: string; description: string }): Metadata {
