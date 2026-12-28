@@ -31,6 +31,7 @@ const person = {
   alternateName: [site.otherSpelling, site.name],
   jobTitle: site.jobTitle,
   url: site.url,
+  knowsAbout: ['UI/UX design', 'Web design', 'Landing page design', 'App design', 'Dashboard design', 'Logo design', 'Brand identity', 'Brochure design'],
   image: `${site.url}/img/riyan-at-psycon-690.webp`,
   worksFor: { '@type': 'Organization', name: 'Lumid AI', url: 'https://lumidai.in' },
   address: { '@type': 'PostalAddress', addressLocality: site.city, addressRegion: 'Kerala', addressCountry: 'IN' },

@@ -11,7 +11,7 @@ export function AboutMe() {
       <div className={s.words}>
         <h1>Hi, I’m Riyan Saffeekh</h1>
         <p className={s.lead}>I study engineering, design for clients and run my own startup, Lumid AI.</p>
-        <p className={s.body}>I’m a designer in Kozhikode. I know what it’s like to launch on a small budget, so I’ll tell you what to pay for now and what can wait.</p>
+        <p className={s.body}>I’m a freelance UI/UX and brand designer in Kozhikode (Calicut), Kerala. I know what it’s like to launch on a small budget, so I’ll tell you what to pay for now and what can wait.</p>
         <p className={s.promise}>You’ll talk to me, start to finish.</p>
         <div className={s.buttons}>
           <Button message={messages.hello} place="about me">WhatsApp me</Button>

@@ -81,7 +81,7 @@ export const psycon = {
 }
 
 export const talk = {
-  text: 'I’m a designer in Kozhikode, and I’m building Lumid AI. I know what it’s like to launch on a small budget, so I’ll tell you what to pay for now and what can wait.',
+  text: 'I’m a UI/UX designer in Kozhikode, Kerala, and I’m building Lumid AI. I know what it’s like to launch on a small budget, so I’ll tell you what to pay for now and what can wait.',
 }
 
 export const closer = {
