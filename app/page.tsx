@@ -16,7 +16,8 @@ import { Work } from '@/sections/Work'
 import { TestPanel } from '@/components/ui/TestPanel'
 
 // Proves to RealRank that this site is ours. Safe to remove once the listing is claimed.
-export const metadata = { ...pageMeta('home'), other: { 'realrank-verify': 'realrank-verify-7c60991417164a36bee8' } }
+// The Google code keeps Search Console connected. Do not remove it.
+export const metadata = { ...pageMeta('home'), verification: { google: 'oING4CcWt-4pnZtTa93kdWAEs5uKwOVf_8VIW1f94eU' }, other: { 'realrank-verify': 'realrank-verify-7c60991417164a36bee8' } }
 
 export default function Home() {
   return (
