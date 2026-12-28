@@ -27,11 +27,14 @@ export const viewport: Viewport = { themeColor: '#fffcf8', colorScheme: 'light' 
 const person = {
   '@context': 'https://schema.org',
   '@type': 'Person',
-  name: site.name,
+  name: site.fullName,
+  alternateName: [site.otherSpelling, site.name],
   jobTitle: site.jobTitle,
   url: site.url,
+  image: `${site.url}/img/riyan-at-psycon-690.webp`,
+  worksFor: { '@type': 'Organization', name: 'Lumid AI', url: 'https://lumidai.in' },
   address: { '@type': 'PostalAddress', addressLocality: site.city, addressRegion: 'Kerala', addressCountry: 'IN' },
-  sameAs: [links.linkedin],
+  sameAs: [links.linkedin, links.dribbble, links.freelancer],
 }
 
 export default function Layout({ children }: { children: ReactNode }) {

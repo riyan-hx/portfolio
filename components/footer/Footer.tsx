@@ -53,7 +53,7 @@ export function Footer() {
             <dl className={s.address}>
               <div><dt>To</dt><dd>You</dd></div>
               <div><dt>At</dt><dd>Your business</dd></div>
-              <div><dt>From</dt><dd>Riyan, Kerala, INDIA</dd></div>
+              <div><dt>From</dt><dd>Riyan Saffeekh, Kerala<span className="only-desktop">, INDIA</span></dd></div>
             </dl>
             <div className={s.buttons}>
               <WaLink message={messages.postcard} place="postcard" className={look('primary')}>Write back on WhatsApp</WaLink>
