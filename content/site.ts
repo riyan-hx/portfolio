@@ -24,15 +24,14 @@ export const links = {
   reel: 'https://www.instagram.com/lumid.ai/reel/DTuRz0dEn9h/',
 }
 
-export type PageKey = 'work' | 'branding' | 'design-system' | 'about' | 'contact' | 'prices'
+export type PageKey = 'work' | 'branding' | 'prices' | 'about'
 
 export const pages: { key: PageKey; href: string; label: string }[] = [
   { key: 'work', href: '/work', label: 'Work' },
   { key: 'branding', href: '/branding', label: 'Branding' },
-  { key: 'design-system', href: '/design-system', label: 'Design system' },
+    { key: 'prices', href: '/prices', label: 'Prices' },
   { key: 'about', href: '/about', label: 'About' },
-  { key: 'prices', href: '/prices', label: 'Prices' },
-  { key: 'contact', href: '/contact', label: 'Contact' },
+
 ]
 
 // What Google shows for each page. Keep the title under about 60 characters
@@ -56,23 +55,11 @@ export const seo = {
     description:
       'Brand identity design by Riyan Saffeekh, product and brand designer in Kozhikode, Kerala: logo, colour, type and voice, built for startups that want to be understood in five seconds.',
   },
-  designSystem: {
-    path: '/design-system',
-    title: 'Design System by Riyan Saffeekh — Product Designer in Kozhikode',
-    description:
-      'The design system behind this site, by Riyan Saffeekh: colour, type, spacing and components, and the thinking behind each decision.',
-  },
   about: {
     path: '/about',
     title: 'About Riyan Saffeekh — Designer in Kozhikode, Kerala',
     description:
       'Riyan Saffeekh — sometimes written Riyan Safeekh — is a product, UI/UX and website designer based in Kozhikode (Calicut), Kerala, India, working remotely worldwide. Founder of Lumid AI and Lumid Studio.',
-  },
-  contact: {
-    path: '/contact',
-    title: 'Contact Riyan Saffeekh — Product Designer in Kozhikode, Kerala',
-    description:
-      'Contact Riyan Saffeekh, product and UI/UX designer in Kozhikode, Kerala, for landing pages, apps, dashboards and brand identity. Book a free discovery call.',
   },
   prices: {
     path: '/prices',
