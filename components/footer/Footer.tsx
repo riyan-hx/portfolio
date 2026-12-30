@@ -35,6 +35,11 @@ export function Footer() {
     { label: 'Email', href: links.email, track: () => track('email_click', { page: path }) },
     { label: 'LinkedIn', href: links.linkedin },
     { label: 'Instagram', href: links.instagram },
+    { label: 'GitHub', href: links.github },
+    { label: 'Dribbble', href: links.dribbble },
+    { label: 'X', href: links.x },
+    { label: 'Contra', href: links.contra },
+    { label: 'Freelancer', href: links.freelancer },
   ].filter((l) => l.href)
 
   return (
