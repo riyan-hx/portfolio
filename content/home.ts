@@ -2,7 +2,7 @@ import { inr, price } from './prices'
 
 export const hero = {
   title: { desktop: ['Your startup, understood', 'in five seconds.'], phone: ['Your startup,', 'understood in', 'five seconds.'] },
-  text: `I’m Riyan. I design landing pages, apps and dashboards for startups. Landing pages from ${inr(price.landing)}, designed and built.`,
+  text: `I’m Riyan Saffeekh. I design landing pages, apps and dashboards for startups. Landing pages from ${inr(price.landing)}, designed and built.`,
   test: 'Test my site, free',
   see: 'See my work',
 }
