@@ -35,7 +35,7 @@ const person = {
   image: `${site.url}/img/riyan-at-psycon-690.webp`,
   worksFor: { '@type': 'Organization', name: 'Lumid AI', url: 'https://lumidai.in' },
   address: { '@type': 'PostalAddress', addressLocality: site.city, addressRegion: 'Kerala', addressCountry: 'IN' },
-  sameAs: [links.linkedin, links.dribbble, links.freelancer],
+  sameAs: [links.linkedin, links.github, links.dribbble, links.x, links.instagram, links.contra, links.freelancer],
 }
 
 export default function Layout({ children }: { children: ReactNode }) {
