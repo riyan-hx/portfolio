@@ -34,7 +34,7 @@ function Reel() {
     <a ref={ref} href={links.reel} target="_blank" rel="noopener noreferrer" className={s.reel} data-cursor="press play">
       {Array.from({ length: Math.max(seen, 1) }, (_, i) => (
         <span key={i} className={s.frame} data-on={i === n ? '' : undefined}>
-          <Img name={`psycon-reel-${i + 1}`} sizes="(max-width: 639px) 100vw, 343px" priority={i > 0} />
+          <Img name={`psycon-reel-${i + 1}`} alt="PSYCON 2026 in Kozhikode" sizes="(max-width: 639px) 100vw, 343px" priority={i > 0} />
         </span>
       ))}
       <span className={s.bars} aria-hidden="true">{Array.from({ length: COUNT }, (_, i) => <i key={i} data-on={i <= n ? '' : undefined} />)}</span>
@@ -44,8 +44,19 @@ function Reel() {
 }
 
 export function Psycon() {
+  const eventSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'Event',
+    name: 'PSYCON 2026',
+    description: c.text,
+    startDate: '2026-12-20',
+    location: { '@type': 'Place', name: 'Kozhikode' },
+    organizer: { '@type': 'Organization', name: 'Lumid AI' },
+  };
+
   return (
     <section className={`wrap ${s.section}`} data-section="psycon">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(eventSchema) }} />
       <SectionHead title={c.title} text={c.text}><Note on="mouse">hover the designs</Note></SectionHead>
       <div className={s.grid}>
         <Reel />
