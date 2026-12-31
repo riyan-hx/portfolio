@@ -5,6 +5,7 @@ import { links, site } from '@/content/site'
 import { Nav } from '@/components/nav/Nav'
 import { Footer } from '@/components/footer/Footer'
 import { Cursor } from '@/components/ui/Cursor'
+import { StickyCta } from '@/components/ui/StickyCta'
 import { PageWatcher } from '@/components/ui/PageLink'
 import AnalyticsScripts from './analytics'
 import '@/styles/tokens.css'
@@ -48,6 +49,7 @@ export default function Layout({ children }: { children: ReactNode }) {
         <PageWatcher />
         <main id="main" tabIndex={-1}>{children}</main>
         <Footer />
+        <StickyCta />
         <Cursor />
         <AnalyticsScripts />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(person) }} />

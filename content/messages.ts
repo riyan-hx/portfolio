@@ -1,6 +1,7 @@
 // Every WhatsApp message on the site.
 export const messages = {
   hello: 'Hi Riyan, I saw your portfolio.',
+  firstScreen: 'Hi Riyan, I want the ₹4,000 first-screen offer. My homepage/app link is: ',
   test: 'Hi Riyan, please test my website.',
   testTyped: (typed: string) => `Hi Riyan, please test my website: ${typed}`,
   branding: 'Hi Riyan, I need branding.',

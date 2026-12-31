@@ -51,7 +51,7 @@ export const rowText = {
 }
 
 export const extras = [
-  { text: 'First screen in 3 days', price: inr(price.firstScreen) },
+  { text: 'Start here: homepage/app first screen in 3 days — WhatsApp me', price: inr(price.firstScreen) },
   { text: 'One poster', price: inr(price.poster) },
 ]
 

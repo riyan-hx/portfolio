@@ -1,9 +1,10 @@
 'use client'
 import { useState } from 'react'
-import { COMBO, extras, inr, needs, SITE, sizes } from '@/content/prices'
+import { COMBO, extras, inr, needs, price, SITE, sizes } from '@/content/prices'
 import { NeedIcon, Tick } from '@/components/ui/Icons'
 import { look } from '@/components/ui/Button'
 import { SectionHead } from '@/components/ui/SectionHead'
+import { messages } from '@/content/messages'
 import { WaLink } from '@/components/ui/WaLink'
 import { track } from '@/lib/analytics'
 import { money, quoteMessage, rows, saving, start, toggle, total, totalText } from '@/lib/price'
@@ -16,7 +17,7 @@ export function PriceTool() {
 
   return (
     <section className={`wrap ${s.section}`} data-section="top">
-      <SectionHead h1 title="What do you need?" text="Tick it and see the price. No form, no waiting." className={s.head} />
+      <SectionHead h1 title="What do you need?" text={`Start with a homepage/app first screen for ${inr(price.firstScreen)} in 3 days, or tick what you need and see the price.`} className={s.head} />
       <div className={s.panel}>
         <div className={s.options}>
           <fieldset>
@@ -81,7 +82,7 @@ export function PriceTool() {
         </div>
       </div>
       <dl className={s.extras}>
-        {extras.map((e) => <div key={e.text}><dt>{e.text}</dt><dd>{e.price}</dd></div>)}
+        {extras.map((e, i) => <div key={e.text}><dt>{i === 0 ? <WaLink message={messages.firstScreen} place="prices first screen">{e.text}</WaLink> : e.text}</dt><dd>{e.price}</dd></div>)}
       </dl>
     </section>
   )

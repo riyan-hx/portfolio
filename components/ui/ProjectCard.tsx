@@ -18,5 +18,5 @@ export function ProjectCard({ p, level = 'h3', first }: { p: CardProject; level?
     </>
   )
   const name = `${p.title}, ${p.subtitle[0].toLowerCase()}${p.subtitle.slice(1)}`
-  return <div className={s.box}><PageLink href={`/work/${p.slug}`} className={s.card} data-cursor="have a look" aria-label={name}>{inside}</PageLink></div>
+  return <div className={s.box}><PageLink href={`/work/${p.slug}?utm_source=portfolio&utm_medium=internal&utm_campaign=project&utm_content=${p.slug}`} className={s.card} data-cursor="have a look" aria-label={name}>{inside}</PageLink></div>
 }

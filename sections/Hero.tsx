@@ -21,7 +21,7 @@ export function Hero() {
         </div>
         <p>{hero.text}</p>
         <div className={s.actions}>
-          <WaLink message={messages.test} place="hero" className={s.split}>
+          <WaLink message={messages.firstScreen} place="hero first screen" className={s.split}>
             <span>{hero.test}</span><i><Next size={20} /></i>
           </WaLink>
           <a href="#work" className={s.see}>{hero.see}</a>
