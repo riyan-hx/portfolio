@@ -1,0 +1,14 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "redirects": [
+    { "source": "/contact", "destination": "/", "permanent": true },
+    { "source": "/design-system", "destination": "/prices", "permanent": true }
+  ]
+}
+
+
+
+
+
+
+
